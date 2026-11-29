@@ -18,7 +18,7 @@ from sklearn.neighbors import KNeighborsClassifier
 
 from multiomics.code import evaluation
 
-NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'brca': 5}
+NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'kirc_filt': 2, 'brca': 5}
 
 
 def truth_from_label(disease, label):
@@ -30,7 +30,7 @@ def truth_from_label(disease, label):
         unique_vals = list(set(lst))
         mapping = {val: idx for idx, val in enumerate(unique_vals)}
         return np.asarray([mapping[val] for val in lst])
-    if disease == 'kirc':
+    if disease in ('kirc', 'kirc_filt'):
         return label[:, 1].flatten().astype('int')
     return label.flatten()
 

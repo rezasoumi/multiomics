@@ -57,6 +57,9 @@ def plot_nmi_bars(out_dir, disease='brca'):
     ]
     paths = []
     for title, rows, stem in panels:
+        if not rows:
+            print('SKIP NMI bars (empty panel):', stem, 'disease=', disease)
+            continue
         labels = [r['short'] for r in rows]
         x = np.arange(len(labels))
         width = 0.25
@@ -87,6 +90,9 @@ def plot_scatter(out_dir, disease='brca'):
     ae = get_ae_panel(disease)
     omi = get_omi_panel(disease)
     rows = ae + [r for r in omi if r['label'] != 'M2 (AE)']
+    if not rows:
+        print('SKIP scatter (empty panels) disease=', disease)
+        return []
     # KIRC Ridge Δ X R² is numerically unstable; use subtype←S_other instead.
     use_probe = any(r.get('delta_x_r2') is None for r in rows)
     fig, ax = plt.subplots(figsize=(7.2, 5.6))
@@ -138,6 +144,7 @@ def plot_metric_heatmap(out_dir, disease='brca'):
         ('AE-private compact panel', get_ae_panel(disease), '03_metric_heatmap_ae'),
         ('Method 2 / OMIDIENT family', get_omi_panel(disease), '03_metric_heatmap_omidient'),
     ]
+    # Empty-panel skip handled in loop below.
     metric_keys = [
         ('s_nmi', 'mean(S) NMI'),
         ('p_nmi', 'concat(P) NMI'),
@@ -151,6 +158,9 @@ def plot_metric_heatmap(out_dir, disease='brca'):
     diverging = {'gap_s_ps', 'delta_x_r2'}
     paths = []
     for title, rows, stem in panels:
+        if not rows:
+            print('SKIP heatmap (empty panel):', stem, 'disease=', disease)
+            continue
         mat = np.array(
             [[(np.nan if r.get(k) is None else r[k]) for k, _ in metric_keys] for r in rows],
             dtype=float,

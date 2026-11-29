@@ -43,7 +43,7 @@ BATCH_SIZE = 32
 USE_GPU = torch.cuda.is_available()
 SEED = 21
 KEEP_MODELS = 5
-SUPPORTED_DISEASES = ('brca', 'kirc', 'coad', 'lihc')
+SUPPORTED_DISEASES = ('brca', 'kirc', 'kirc_filt', 'coad', 'lihc')
 
 
 def configure_disease(name):

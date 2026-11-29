@@ -14,7 +14,8 @@ Examples (from anywhere, with PYTHONPATH set to the github parent):
 
 Outputs:
   docs/figures/*.png and *.pdf        (default for --disease brca)
-  docs/figures_kirc/*.png and *.pdf   (default for --disease kirc)
+  docs/figures_kirc/*.png and *.pdf        (default for --disease kirc)
+  docs/figures_kirc_filt/*.png and *.pdf   (default for --disease kirc_filt)
   Override with --out-dir
 """
 
@@ -27,7 +28,10 @@ import sys
 
 def default_out_dir(disease='brca'):
     here = os.path.dirname(os.path.abspath(__file__))
-    folder = 'figures_kirc' if disease == 'kirc' else 'figures'
+    folder = {
+        'kirc': 'figures_kirc',
+        'kirc_filt': 'figures_kirc_filt',
+    }.get(disease, 'figures')
     return os.path.abspath(os.path.join(here, '..', '..', 'docs', folder))
 
 
@@ -45,9 +49,14 @@ def main(argv=None):
         '--out-dir',
         type=str,
         default='',
-        help='Output directory (default: docs/figures or docs/figures_kirc)',
+        help='Output directory (default: docs/figures{,_kirc,_kirc_filt})',
     )
-    parser.add_argument('--disease', type=str, default='brca', choices=['brca', 'kirc'])
+    parser.add_argument(
+        '--disease',
+        type=str,
+        default='brca',
+        choices=['brca', 'kirc', 'kirc_filt'],
+    )
     parser.add_argument(
         '--reduce',
         choices=['umap', 'tsne'],

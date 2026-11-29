@@ -17,7 +17,7 @@ from multiomics.code.shared_rep_metrics import (
 
 warnings.filterwarnings('ignore')
 
-NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'brca': 5}
+NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'kirc_filt': 2, 'brca': 5}
 
 
 def setup_seed(seed):
@@ -35,7 +35,7 @@ def _truth_from_label(disease, label):
         unique_vals = list(set(lst))
         mapping = {val: idx for idx, val in enumerate(unique_vals)}
         return np.asarray([mapping[val] for val in lst])
-    if disease == 'kirc':
+    if disease in ('kirc', 'kirc_filt'):
         return label[:, 1].flatten().astype('int')
     return label.flatten()
 

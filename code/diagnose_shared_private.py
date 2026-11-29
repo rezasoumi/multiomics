@@ -33,7 +33,7 @@ from multiomics.code.shared_rep_metrics import (
 
 warnings.filterwarnings('ignore')
 
-NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'brca': 5}
+NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'kirc_filt': 2, 'brca': 5}
 
 # This file lives in <repo>/code/ → results are <repo>/results/
 # Override with env MULTIOMICS_RESULTS if checkpoints live elsewhere.
@@ -64,7 +64,7 @@ def truth_from_label(disease, label):
         return label.flatten().astype('int')
     if disease == 'lihc':
         return label[:, 1].flatten().astype('int')
-    if disease == 'kirc':
+    if disease in ('kirc', 'kirc_filt'):
         return label[:, 1].flatten().astype('int')
     return label.flatten()
 

@@ -373,7 +373,7 @@ def main(args):
         mapping = {val: idx for idx, val in enumerate(unique_vals)}  # Assign unique numbers
         truth_stage = [mapping[val] for val in lst]
         truth_class = label[:,1].flatten().astype('int')
-    elif disease == 'kirc':
+    elif disease in ('kirc', 'kirc_filt'):
         truth = label[:, 1].flatten().astype('int')
     else:
         truth = label.flatten()

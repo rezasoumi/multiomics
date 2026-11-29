@@ -73,6 +73,18 @@ def load_data(disease):
         view3_data = view3_data.iloc[1:, 1:]
         label = pd.read_csv('../../data/KIRC/label.csv', header=None)
         label = label.to_numpy()[1:, 1:]
+    elif disease == 'kirc_filt':
+        # BRCA-matched top-variance KIRC (see code/prepare_kirc_filtered.py).
+        # Gene uses set_index+T so we keep all selected features (raw kirc path
+        # drops one feature via iloc[1:,1:] after transpose).
+        view1_data = pd.read_csv('../../data/KIRC/data_filtered/gene1.csv')
+        view1_data = view1_data.set_index(view1_data.columns[0]).T
+        view2_data = pd.read_csv('../../data/KIRC/data_filtered/methyl.csv', header=None)
+        view2_data = view2_data.T.iloc[1:, 1:]
+        view3_data = pd.read_csv('../../data/KIRC/data_filtered/miRNA1.csv', header=None)
+        view3_data = view3_data.T.iloc[1:, 1:]
+        label = pd.read_csv('../../data/KIRC/label.csv', header=None)
+        label = label.to_numpy()[1:, 1:]
 
     print(view1_data.shape)
     print(view2_data.shape)
@@ -121,7 +133,9 @@ def load_data(disease):
     view3_data = scaler.fit_transform(view3_data)
     view_train_concatenate = np.concatenate((view1_data, view2_data, view3_data), axis=1)
 
-    if disease == 'lihc' or 'kirc' or 'tcga_brca':
+    # Label arrays for lihc / kirc / kirc_filt / tcga_brca are already ndarray-like.
+    # (Historical: `or 'kirc'` made this branch always true; keep explicit set.)
+    if disease in ('lihc', 'kirc', 'kirc_filt', 'tcga_brca') or not hasattr(label, 'to_numpy'):
         y_true = label
     else:
         y_true = label.to_numpy().flatten()

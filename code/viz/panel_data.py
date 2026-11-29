@@ -436,17 +436,129 @@ SWEEP_SPECS_KIRC = [
 ]
 
 
+SWEEP_SPECS_KIRC_FILT = [
+    {
+        'name': 'method1',
+        'csv': 'models_kirc_filt_method1/leaderboard.csv',
+        'x': 'alpha',
+        'y': 'lambda_priv',
+        'filter_priv': True,
+        'title': 'KIRC-filt Method 1 + b_m: α vs λ_priv',
+    },
+    {
+        'name': 'method1_vicreg',
+        'csv': 'models_kirc_filt_method1_vicreg/leaderboard.csv',
+        'x': 'alpha',
+        'y': 'lambda_priv',
+        'filter_priv': True,
+        'title': 'KIRC-filt VICReg + b_m: α vs λ_priv',
+    },
+    {
+        'name': 'method2',
+        'csv': 'models_kirc_filt_method2/leaderboard.csv',
+        'x': 'lambda_rec',
+        'y': 'lambda_ctr',
+        'filter_priv': False,
+        'title': 'KIRC-filt Method 2: λ_rec vs λ_ctr',
+    },
+    {
+        'name': 'method3',
+        'csv': 'models_kirc_filt_method3/leaderboard.csv',
+        'x': 'lambda_spec',
+        'y': 'lambda_res',
+        'filter_priv': False,
+        'title': 'KIRC-filt Method 3 spectral: λ_spec vs λ_res',
+    },
+    {
+        'name': 'method2_omidient',
+        'csv': 'models_kirc_filt_method2_omidient/leaderboard.csv',
+        'x': 'lambda_rec',
+        'y': 'lambda_ctr',
+        'filter_priv': False,
+        'title': 'KIRC-filt Method 2 + OMIDIENT P: λ_rec vs λ_ctr',
+    },
+    {
+        'name': 'omidient_ortho',
+        'csv': 'models_kirc_filt_ProdGammaDirVae/leaderboard_ortho.csv',
+        'x': 'lambda_ctr',
+        'y': 'lambda_ortho',
+        'filter_priv': False,
+        'title': 'KIRC-filt OMIDIENT + L_ortho: λ_ctr vs λ_ortho',
+    },
+]
+
+
+def _best_config(results_root, subdir, json_name):
+    import json
+    import os
+
+    path = os.path.join(results_root, subdir, json_name)
+    if not os.path.isfile(path):
+        return None
+    return json.load(open(path)).get('config')
+
+
+def _umap_jobs_kirc_filt(results_root=None):
+    """Resolve UMAP jobs from best_config*.json after filtered sweeps finish."""
+    import os
+
+    if results_root is None:
+        results_root = os.environ.get(
+            'MULTIOMICS_RESULTS',
+            os.path.join(os.path.dirname(__file__), '..', '..', 'results'),
+        )
+    jobs = []
+    mocss_cfg = '0.0002_0.0007'
+    jobs.append(('mocss', mocss_cfg, 'MOCSS'))
+    mapping = [
+        ('method1', 'models_kirc_filt_method1', 'best_config.json', 'M1 + b_m'),
+        ('method1_vicreg', 'models_kirc_filt_method1_vicreg', 'best_config.json', 'VICReg + b_m'),
+        ('method2', 'models_kirc_filt_method2', 'best_config.json', 'M2 (AE)'),
+        ('method3', 'models_kirc_filt_method3', 'best_config.json', 'M3 spectral'),
+        ('method2_omidient', 'models_kirc_filt_method2_omidient', 'best_config.json', 'M2 + OMIDIENT P'),
+        ('omidient', 'models_kirc_filt_ProdGammaDirVae', 'best_config_default.json', 'OMIDIENT (no ortho)'),
+        ('omidient', 'models_kirc_filt_ProdGammaDirVae', 'best_config_ortho.json', 'OMIDIENT (+ortho)'),
+    ]
+    for method, sub, jname, label in mapping:
+        cfg = _best_config(results_root, sub, jname)
+        if cfg:
+            jobs.append((method, cfg, label))
+    return jobs
+
+
 def get_ae_panel(disease='brca'):
-    return AE_PANEL_KIRC if disease == 'kirc' else AE_PANEL
+    if disease == 'kirc':
+        return AE_PANEL_KIRC
+    if disease == 'kirc_filt':
+        # Fill from docs/README_kirc_filt.md numbers after runs; empty → plots skip.
+        return AE_PANEL_KIRC_FILT
+    return AE_PANEL
 
 
 def get_omi_panel(disease='brca'):
-    return OMI_PANEL_KIRC if disease == 'kirc' else OMI_PANEL
+    if disease == 'kirc':
+        return OMI_PANEL_KIRC
+    if disease == 'kirc_filt':
+        return OMI_PANEL_KIRC_FILT
+    return OMI_PANEL
 
 
 def get_umap_jobs(disease='brca'):
-    return UMAP_JOBS_KIRC if disease == 'kirc' else UMAP_JOBS
+    if disease == 'kirc':
+        return UMAP_JOBS_KIRC
+    if disease == 'kirc_filt':
+        return _umap_jobs_kirc_filt()
+    return UMAP_JOBS
 
 
 def get_sweep_specs(disease='brca'):
-    return SWEEP_SPECS_KIRC if disease == 'kirc' else SWEEP_SPECS
+    if disease == 'kirc':
+        return SWEEP_SPECS_KIRC
+    if disease == 'kirc_filt':
+        return SWEEP_SPECS_KIRC_FILT
+    return SWEEP_SPECS
+
+
+# Placeholders — replace with loss-winner numbers after Triton sweeps.
+AE_PANEL_KIRC_FILT = []
+OMI_PANEL_KIRC_FILT = []

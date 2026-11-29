@@ -675,7 +675,7 @@ def plot(method, dir_prior, disease, final_embedding, view1_specific_em_new, vie
         nmi_, ari_, f_score_, acc_, v_, ch = evaluation.evaluate(truth, y_pred)
         print('\n' + ' ' * 8 + '|==>  nmi: %.4f,  ari: %.4f,  f_score: %.4f,  acc: %.4f,  v_measure: %.4f,  '
                                'ch_index: %.4f  <==|' % (nmi_, ari_, f_score_, acc_, v_, ch))
-    elif disease == 'kirc':
+    elif disease in ('kirc', 'kirc_filt'):
         plot_umap_kirc(final_embedding, y_true, method + "_final_em", method)
         plot_umap_kirc(view1_specific_em_new.detach().numpy(), y_true, method + "_mRNA_em", method)
         plot_umap_kirc(view2_specific_em_new.detach().numpy(), y_true, method + "_DNAMeth_em", method)

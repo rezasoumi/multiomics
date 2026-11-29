@@ -31,16 +31,18 @@ EPOCHS = 100
 BATCH_SIZE = 32
 USE_GPU = torch.cuda.is_available()
 SEED = 21
-SUPPORTED_DISEASES = ('brca', 'kirc', 'coad', 'lihc')
+SUPPORTED_DISEASES = ('brca', 'kirc', 'kirc_filt', 'coad', 'lihc')
 LR_BY_DISEASE = {
     'brca': 0.0004,
     'kirc': 0.0002,
+    'kirc_filt': 0.0002,
     'coad': 0.0002,
     'lihc': 0.0002,
 }
 WD_BY_DISEASE = {
     'brca': 0.0007,
     'kirc': 0.0007,
+    'kirc_filt': 0.0007,
     'coad': 0.0007,
     'lihc': 0.0007,
 }

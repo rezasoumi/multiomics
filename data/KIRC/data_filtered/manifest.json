@@ -1,0 +1,83 @@
+{
+  "created_utc": "2026-11-29T19:29:54Z",
+  "protocol": "Per-view top-k features by sample variance on the matrix that loading_data uses after transpose (samples x features). Widths matched to BRCA tables: gene/meth k=1000, miRNA k=503. Raw tables under data/KIRC/data/ unchanged.",
+  "disease_key": "kirc_filt",
+  "label": "data/KIRC/label.csv (shared with raw kirc)",
+  "views": [
+    {
+      "name": "gene",
+      "source": "data/KIRC/data/gene1.csv",
+      "n_samples": 289,
+      "n_features_raw": 58316,
+      "n_features_kept": 1000,
+      "keep_all": false,
+      "k_requested": 1000,
+      "variance_min_selected": 710.8246260970313,
+      "variance_max_selected": 221789788.93150106,
+      "feature_ids_head": [
+        "RN7SL2",
+        "RN7SK",
+        "MT-RNR2",
+        "MT-CO3",
+        "MT-CO1"
+      ],
+      "feature_ids_tail": [
+        "SLC25A1",
+        "COL5A1",
+        "ATHL1",
+        "NOTCH3",
+        "ST6GAL1"
+      ]
+    },
+    {
+      "name": "methyl",
+      "source": "data/KIRC/data/methyl.csv",
+      "n_samples": 289,
+      "n_features_raw": 22928,
+      "n_features_kept": 1000,
+      "keep_all": false,
+      "k_requested": 1000,
+      "variance_min_selected": 0.027916653996378014,
+      "variance_max_selected": 0.08018129404054071,
+      "feature_ids_head": [
+        "cg12576145",
+        "cg08752459",
+        "cg04915566",
+        "cg14159672",
+        "cg19836199"
+      ],
+      "feature_ids_tail": [
+        "cg01910452",
+        "cg00283535",
+        "cg14916079",
+        "cg18429742",
+        "cg14799446"
+      ]
+    },
+    {
+      "name": "miRNA",
+      "source": "data/KIRC/data/miRNA1.csv",
+      "n_samples": 289,
+      "n_features_raw": 1879,
+      "n_features_kept": 503,
+      "keep_all": false,
+      "k_requested": 503,
+      "variance_min_selected": 0.25077353017811976,
+      "variance_max_selected": 10766945135.192263,
+      "feature_ids_head": [
+        "hsa-mir-21",
+        "hsa-mir-10b",
+        "hsa-mir-30a",
+        "hsa-mir-143",
+        "hsa-mir-10a"
+      ],
+      "feature_ids_tail": [
+        "hsa-mir-378d-1",
+        "hsa-mir-3610",
+        "hsa-mir-552",
+        "hsa-mir-4766",
+        "hsa-mir-1292"
+      ]
+    }
+  ]
+}

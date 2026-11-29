@@ -44,8 +44,8 @@ USE_GPU = torch.cuda.is_available()
 SEED = 21
 TEMPERATURE = 0.4
 
-LR_BY_DISEASE = {'brca': 0.0004, 'kirc': 0.0002, 'coad': 0.0002, 'lihc': 0.0002}
-WEIGHT_DECAY_BY_DISEASE = {'brca': 0.0007, 'kirc': 0.0007, 'coad': 0.0007, 'lihc': 0.0007}
+LR_BY_DISEASE = {'brca': 0.0004, 'kirc': 0.0002, 'kirc_filt': 0.0002, 'coad': 0.0002, 'lihc': 0.0002}
+WEIGHT_DECAY_BY_DISEASE = {'brca': 0.0007, 'kirc': 0.0007, 'kirc_filt': 0.0007, 'coad': 0.0007, 'lihc': 0.0007}
 LR = LR_BY_DISEASE[disease]
 WEIGHT_DECAY = WEIGHT_DECAY_BY_DISEASE[disease]
 SUPPORTED_DISEASES = tuple(LR_BY_DISEASE.keys())

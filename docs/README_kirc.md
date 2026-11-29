@@ -1,6 +1,6 @@
 # Shared Representation Training Results — KIRC
 
-Training and evaluation results for the methods in [`shared-representation-method.md`](./shared-representation-method.md), on **TCGA-KIRC** (289 samples; views ≈ 58k / 23k / 1.9k; **2** subtype classes via `class2`). BRCA counterpart: [`README.md`](./README.md).
+Training and evaluation results for the methods in [`shared-representation-method.md`](./shared-representation-method.md), on **raw TCGA-KIRC** (289 samples; views ≈ 58k / 23k / 1.9k; **2** subtype classes via `class2`). BRCA counterpart: [`README.md`](./README.md). **BRCA-matched filtered KIRC** (1000 / 1000 / ~1879): [`README_kirc_filt.md`](./README_kirc_filt.md).
 
 **Single-seed sweeps:** all tables below are **seed 21**, data splits fixed (`random_state=1`). No KIRC multi-seed summary yet (BRCA uses `results/multiseed/`). Optimizer defaults for KIRC sweeps: `lr=2e-4`, `wd=7e-4` (MOCSS-kirc style) for Methods 1–3 / Method 2+OMIDIENT; OMIDIENT keeps fixed `lr=3e-4`, `wd=5e-4`, `K=4`.
 

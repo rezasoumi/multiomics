@@ -1,6 +1,7 @@
-# Large KIRC omics (install via setup_kirc_data.sh from data.zip)
+# Large raw KIRC omics (install via setup_kirc_data.sh from data.zip)
 data.zip
 data/KIRC/data/
+# Filtered KIRC (data/KIRC/data_filtered/) IS tracked — BRCA-matched top-k tables.
 __MACOSX/
 
 # Python

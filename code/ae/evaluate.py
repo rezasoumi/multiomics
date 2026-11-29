@@ -28,13 +28,14 @@ from multiomics.code.shared_rep_metrics import (
 
 warnings.filterwarnings('ignore')
 
-NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'brca': 5}
+NUM_CLUST = {'lihc': 2, 'coad': 4, 'kirc': 2, 'kirc_filt': 2, 'brca': 5}
 
 # Same hardcoded “best” configs used elsewhere in this repo
 DEFAULT_AE_CONFIG = {
     'brca': '0.0004_0.0007',
     'lihc': '0.0002_0.0007',
     'kirc': '0.0002_0.0007',
+    'kirc_filt': '0.0002_0.0007',
     'coad': '0.0002_0.0007',
 }
 
@@ -45,7 +46,7 @@ def _truth_from_label(disease, label):
     if disease == 'lihc':
         # Match MOCSS AE class label used for BRCA-style clustering reports
         return label[:, 1].flatten().astype('int')
-    if disease == 'kirc':
+    if disease in ('kirc', 'kirc_filt'):
         return label[:, 1].flatten().astype('int')
     return label.flatten()
 
