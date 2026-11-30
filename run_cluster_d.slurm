@@ -16,10 +16,7 @@ SCRATCH=/scratch/work/soumir1
 REPO=${SCRATCH}/githubmultiomics/multiomics
 export PYTHONPATH=${SCRATCH}/githubmultiomics:${SCRATCH}
 
-# Prefer project venv (sklearn); fall back to module env
-if [[ -f ${SCRATCH}/multiomics/venv/bin/activate ]]; then
-  source ${SCRATCH}/multiomics/venv/bin/activate
-fi
+source ${SCRATCH}/multiomics/venv/bin/activate
 
 cd ${REPO}/code/cluster_d_consensus
 mkdir -p ${REPO}/results ${REPO}/logs

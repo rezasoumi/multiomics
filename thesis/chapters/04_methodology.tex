@@ -2,36 +2,30 @@
 \section{Methodology}
 \label{sec:methodology}
 
-This chapter formalises shared--private multi-omics learning, describes the MOCSS and OMIDIENT baselines, introduces Methods~1--3, and defines the evaluation protocol with emphasis on~$\Delta\mathrm{X}\,R^{2}$.
+This chapter formalises shared--private multi-omics learning, introduces Methods~1--3 (and a Method~2 hybrid with OMIDIENT's private branch), and defines the probe-centred evaluation protocol---including the novel cross-view and own-view Ridge diagnostics---with emphasis on~$\Delta\mathrm{X}\,R^{2}$. The MOCSS and OMIDIENT architectures used as baselines are summarised in Chapter~\ref{sec:background} and reviewed critically in Chapter~\ref{sec:literature}.
 
 \subsection{Problem formalisation}
 
-Let $M=3$ matched omics modalities be observed for $N$ samples. For modality $m\in\{1,2,3\}$, write $X_m\in\mathbb{R}^{N\times d_m}$. A shared--private encoder produces
+Consider $N$ samples, each profiled across $M=3$ matched omics modalities.
+For each modality $m\in\{1,\ldots,M\}$, let
+\begin{equation}
+\mathbf{X}^{(m)}\in\mathbb{R}^{N\times d_m}
+\end{equation}
+denote the data matrix, whose $i$-th row $\mathbf{x}^{(i)}_{m}\in\mathbb{R}^{d_m}$ is the profile of sample~$i$ in modality~$m$, and $d_m$ is the number of features in that modality.
+For brevity in the remainder of the thesis we write $X_m$ for $\mathbf{X}^{(m)}$.
+A shared--private encoder produces
 \begin{equation}
 (S_m,P_m)=E_m(X_m),\qquad S_m,P_m\in\mathbb{R}^{N\times d},
 \end{equation}
-with embedding dimension $d=32$ in all experiments. Intended semantics are:
+with embedding dimension $d=32$ in all experiments. Write $S_m^{(i)},P_m^{(i)}\in\mathbb{R}^{d}$ for the $i$-th rows of~$S_m$ and~$P_m$ (the codes of sample~$i$). Intended semantics are:
 \begin{itemize}
-\item $S_m$ should capture information about sample~$i$ that is predictable across modalities (cross-view biology, including subtype-related programmes);
-\item $P_m$ should capture residual view-specific variation useful for reconstructing $X_m$ but not for explaining other views.
+\item $S_m^{(i)}$ should capture information about sample~$i$ that is predictable across modalities (cross-view biology, including subtype-related programmes);
+\item $P_m^{(i)}$ should capture residual view-specific variation useful for reconstructing $\mathbf{x}^{(i)}_{m}$ but not for explaining other views.
 \end{itemize}
 Downstream unsupervised subtyping is performed by $k$-means on $\mathrm{mean}_m(S_m)$, on $\mathrm{concat}_m(P_m)$, and on $\mathrm{concat}(P_1,P_2,P_3,\mathrm{mean}_m(S_m))$, among other probes. The scientific claim of interest is not only that some embedding clusters by subtype, but that~$S$ and~$P$ realise the decomposition above.
 
 \paragraph{Shared implementation conventions.}
 Unless a method states otherwise, encoders are four-layer multilayer perceptrons with $\tanh$ activations and widths $[512,256,128,32]$. Decoders and predictors use four-layer MLPs with $\tanh$ hidden units and a final sigmoid. Shared codes are passed through a two-layer $\tanh$ projection before contrastive learning. Weights are Kaiming-initialised with zero biases. Reconstruction losses follow the MOCSS-style centred, row-normalised matrix-norm metric rather than a literal mean squared error, ensuring fair comparison with the baselines. The contrastive term is the sum of pairwise InfoNCE losses among the three projected shared embeddings in a batch~\citep{chen2020simple,chen2023mocss}.
-
-\subsection{Baseline: MOCSS}
-
-MOCSS~\citep{chen2023mocss} trains, for each modality, dual reconstruction paths
-\begin{equation}
-\hat{X}_m^{(S)}=\mathrm{Dec}_{S}(S_m),\qquad
-\hat{X}_m^{(P)}=\mathrm{Dec}_{P}(P_m),
-\end{equation}
-together with a weak elementwise orthogonality penalty between~$\ell_2$-normalised $S_m$ and $P_m$, and InfoNCE on $\mathrm{MLP}(S_m)$ across modalities. Dual full reconstruction is the central inductive bias under scrutiny: each code is encouraged to be individually sufficient for~$X_m$, which conflicts with a residual interpretation of~$P_m$ and invites private codes to store shared subtype signal.
-
-\subsection{Baseline: OMIDIENT}
-
-OMIDIENT~\citep{Safinianaini_Välimäki_Bresson_Gorbonos_Rajamäki_Aaltonen_Marttinen_2025} keeps a MOCSS-style shared autoencoder and contrastive head, but replaces the private pathway with a product-Dirichlet variational encoder--decoder and a corresponding KL regulariser. The hope is that compositional private latents better absorb view-specific residual structure. The shared branch, however, remains essentially MOCSS. This thesis therefore treats OMIDIENT as a private-branch intervention whose shared--private claims must still be verified with the same probes used for AE-private models. A Method~2 hybrid that grafts Dirichlet private codes onto Method~2's joint reconstruction objective is included as a diagnostic companion.
 
 \subsection{Method 1: predictability surrogates}
 
@@ -71,7 +65,7 @@ Step~2 updates encoders and constructive predictors with adversaries frozen:
 +\lambda_{\mathrm{ctr}}\,\mathcal{L}_{\mathrm{ctr}}.
 \end{aligned}
 \end{equation}
-The minus signs encourage encoders to make foreign private codes uninformative about~$X_A$ and to make own~$S_A$ insufficient for full reconstruction, while $b_A$ prevents the trivial collapse of~$P_A$ under privacy pressure. Checkpointing uses a constructive validation score that drops the signed adversarial terms, because raw $\mathcal{L}_{\mathrm{step2}}$ can become negative and unstable as an early-stopping signal. Across configurations, models are ranked by the label-free core validation loss $\mathcal{L}_{\mathrm{std}}+\mathcal{L}_{\mathrm{shared}}+\mathcal{L}_{\mathrm{priv}}+\mathcal{L}_{\mathrm{ctr}}$.
+The minus signs encourage encoders to make foreign private codes uninformative about~$X_A$ and to make own~$S_A$ insufficient for full reconstruction, while $b_A$ prevents~$P_A$ from becoming uninformative under privacy pressure. Checkpointing uses a constructive validation score that drops the signed adversarial terms, because raw $\mathcal{L}_{\mathrm{step2}}$ can become negative and unstable as an early-stopping signal. Across configurations, models are ranked by the label-free core validation loss $\mathcal{L}_{\mathrm{std}}+\mathcal{L}_{\mathrm{shared}}+\mathcal{L}_{\mathrm{priv}}+\mathcal{L}_{\mathrm{ctr}}$.
 
 \subsection{Method 1 with VICReg ablation}
 
@@ -107,7 +101,9 @@ with all terms non-negative, so raw validation loss is safe for early stopping. 
 \label{fig:arch-m2}
 \end{figure}
 
-A companion variant, Method~2+OMIDIENT-private, replaces only the private encoder with OMIDIENT's product-Dirichlet branch while retaining Method~2's joint decoder, VICReg, and contrastive shared pathway. It is used to test whether Dirichlet private codes remain well-behaved once dual solo reconstruction is removed.
+\subsection{Method 2 with OMIDIENT private branch}
+
+A companion hybrid, Method~2+OMIDIENT-private, tests whether OMIDIENT's product-Dirichlet private geometry remains informative once dual solo reconstruction is removed. Architecturally it keeps Method~2's joint decoder $D_m([P_m;S_m])$, VICReg $P\perp S$ regulariser, and contrastive shared pathway, but replaces only the private encoder with OMIDIENT's product-Dirichlet variational branch (and its KL term). Shared codes continue to follow the Method~2 AE pathway. The hybrid therefore isolates the private-branch inductive bias: if poor own-view reconstructability persists, the failure is attributable to Dirichlet private geometry rather than solely to MOCSS-style dual reconstruction. Ranking follows the Method~2 core validation score $\mathcal{L}_{\mathrm{recon}}+\mathcal{L}_{\mathrm{ctr}}$.
 
 \subsection{Method 3: spectral shared targets with residual private decoding}
 
@@ -120,41 +116,99 @@ Method~3 supplies an explicit clustering-shaped target for shared codes. Offline
 \end{equation}
 Private codes reconstruct residuals through
 \begin{equation}
-\hat{X}_m=\mathrm{Dec}_m\bigl(P_m,\mathrm{stopgrad}(S_m)\bigr),
+\hat{X}_m=\mathrm{Dec}_m\bigl(P_m,\mathrm{stopgrad}(S_m)\bigr).
 \end{equation}
-so gradients from residual decoding do not rewrite the shared code as a second full autoencoder of~$X_m$. Additional terms include a view-identity head on~$P$ (encouraging assay-specific content to remain in the private branch), optional VICReg, a gradient-reversal (GRL) leakage adversary that discourages private codes from predicting soft clusters of~$\bar{S}$, and a contrastive term whose weight $\lambda_{\mathrm{ctr}}$ is often selected as~$0$ under loss-based ranking. Figure~\ref{fig:arch-m3} shows the architecture. Core ranking uses $\mathcal{L}_{\mathrm{spec}}+\mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{ctr}}$. The unsupervised NMI of $k$-means on~$U$ itself, $\mathrm{NMI}(U)\approx 0.387$ on BRCA, is reported as a spectral ceiling. Full notation and formulae for the offline spectral target, spectral regression, view head, and GRL non-leakage block are collected in Appendix~\ref{app:method3}.
+The stop-gradient on~$S_m$ is intentional. Without it, residual decoding would back-propagate through~$S_m$ and turn the shared code into a second full autoencoder of~$X_m$---reintroducing the dual-reconstruction incentive that lets~$S$ absorb view-local detail and~$P$ compete for the same content. Blocking those gradients forces reconstruction pressure onto~$P_m$, while~$S_m$ is shaped primarily by the spectral target (and any remaining regularisers). Figure~\ref{fig:arch-m3} shows the architecture.
+
+\paragraph{View-identity head (ID).}
+A classifier $h_{\mathrm{view}}:\mathbb{R}^{d}\rightarrow\mathbb{R}^{3}$ predicts the modality index from each private code,
+\begin{equation}
+\mathcal{L}_{\mathrm{view}}
+=
+\sum_{m=1}^{3}
+\mathrm{CE}\bigl(h_{\mathrm{view}}(P_m),\, m-1\bigr).
+\end{equation}
+Minimising $\mathcal{L}_{\mathrm{view}}$ encourages~$P_m$ to retain assay-identifying information---content that distinguishes mRNA, methylation, and miRNA---and therefore pushes view-local signal into the private branch rather than into~$S$.
+
+\paragraph{GRL leakage adversary (Adv~$\rightarrow$ Cluster).}
+To discourage private codes from encoding the same soft subtype geometry as the shared mean, a leakage adversary $h_{\mathrm{adv}}$ predicts soft cluster assignments~$q$ derived from stop-gradient features of~$\bar{S}$. The adversary is attached through a gradient-reversal layer $\mathrm{GRL}_\lambda$~\citep{ganin2016domain}:
+\begin{equation}
+\mathcal{L}_{\mathrm{leak}}
+=
+\sum_{m=1}^{3}
+\mathrm{CE}\bigl(h_{\mathrm{adv}}(\mathrm{GRL}_\lambda(P_m)),\, q\bigr).
+\end{equation}
+In the forward pass, $h_{\mathrm{adv}}$ is trained to recover the shared soft clustering from~$P_m$; reversed gradients encourage the encoder to make~$P_m$ uninformative about that clustering. Together with the view-identity head, this Adv~$\rightarrow$ Cluster block is the non-leakage regulariser that complements residual reconstruction.
+
+\paragraph{Objective and ranking.}
+Optional VICReg and a contrastive term may be included. Core ranking uses $\mathcal{L}_{\mathrm{spec}}+\mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{ctr}}$; the loss-best BRCA configuration often selects $\lambda_{\mathrm{ctr}}=0$. The unsupervised NMI of $k$-means on~$U$ itself, $\mathrm{NMI}(U)\approx 0.387$ on BRCA, is reported as a spectral ceiling. Full notation and formulae for the offline spectral target, residual reconstruction, view head, and GRL block are collected in Appendix~\ref{app:method3}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{M3.png}
-\caption{Method~3 architecture. An offline fused spectral embedding $U$ supervises mean shared codes via $f_{\mathrm{spec}}$; private decoders reconstruct residuals with stop-gradient on $S$; optional view-head and GRL leakage controls regularise role separation.}
+\caption{Method~3 architecture. An offline fused spectral embedding $U$ supervises mean shared codes via $f_{\mathrm{spec}}$; private decoders reconstruct residuals with stop-gradient on $S$; a view-identity head (ID) and a GRL leakage adversary (Adv~$\rightarrow$ Cluster) regularise role separation.}
 \label{fig:arch-m3}
 \end{figure}
 
 \subsection{Training protocol}
 
-All BRCA runs use batch size~$32$, up to~$100$ epochs, and early stopping with patience~$20$ on the method-specific validation score ($\mathrm{min\_delta}=0.005$). Learning rates and weight decays follow the MOCSS defaults used in the repository unless a sweep token indicates otherwise. Model selection is label-free: PAM50 labels never enter the ranking loss. After selection, clustering and probes are evaluated on the chosen configuration and aggregated over training seeds $\{21,22,23,24,25\}$.
+All BRCA runs use batch size~$32$, up to~$100$ epochs, and early stopping with patience~$20$ on the method-specific validation score ($\mathrm{min\_delta}=0.005$). Learning rates and weight decays follow the MOCSS defaults used in the repository unless a sweep token indicates otherwise.
 
-\subsection{Evaluation protocol and interpretation of $\Delta\mathrm{X}\,R^{2}$}
+\paragraph{Label-free model selection.}
+PAM50 subtype labels never enter training losses, early-stopping scores, or hyperparameter ranking. For each method, a grid (or sweep) of configurations is trained; within a run, the checkpoint with the lowest method-specific validation score is retained (early stopping). Across configurations, the reported ``loss-best'' model is the one with the lowest label-free \emph{core} validation loss on the development protocol---for example $\mathcal{L}_{\mathrm{std}}+\mathcal{L}_{\mathrm{shared}}+\mathcal{L}_{\mathrm{priv}}+\mathcal{L}_{\mathrm{ctr}}$ for Method~1, $\mathcal{L}_{\mathrm{recon}}+\mathcal{L}_{\mathrm{ctr}}$ for Method~2, and $\mathcal{L}_{\mathrm{spec}}+\mathcal{L}_{\mathrm{res}}+\mathcal{L}_{\mathrm{ctr}}$ for Method~3. Regularisers treated as training-only (e.g.\ VICReg, view, leak) are typically excluded from that ranking score so that independence penalties do not dominate selection. After the loss-best configuration is chosen, clustering metrics and role probes are evaluated and aggregated over training seeds $\{21,22,23,24,25\}$.
+
+\subsection{Evaluation protocol and shared--private probes}
+
+Technical surveys caution that preprocessing, feature selection, and metric choice can dominate apparent method rankings~\citep{baiao2025technical,rappoport2021evaluation,cantini2021benchmarking}. Standard unsupervised scores---NMI, ARI, clustering accuracy after Hungarian matching~\citep{Kuhn1955Hungarian}, and neighbourhood accuracy---remain necessary for comparing subtype recovery, but they are silent on latent semantics. For shared--private models the evaluation gap is sharper still: standard leaderboards report clustering on $\mathrm{concat}(P,S)$ or on~$S$ alone, but rarely quantify whether foreign private codes predict another modality better than foreign shared codes. Without such probes, one cannot tell whether ``shared'' is shared. The gap addressed by this thesis is therefore twofold. Methodologically, existing deep shared--private pipelines do not sufficiently constrain~$S$ and~$P$ to their intended roles when both codes are allowed to reconstruct~$X_m$ under weak independence regularisation. Evaluatively, high unsupervised subtype NMI has been over-interpreted as evidence of successful decomposition. The Methods~1--3 above and the probe suite below are designed to close that gap.
 
 The evaluation suite comprises:
 \begin{enumerate}
 \item subtype NMI, ARI, accuracy, and $k$NN accuracy on $\mathrm{mean}(S)$, $\mathrm{concat}(P)$, and $\mathrm{concat}(P,S)$;
 \item cross-view $\Delta\mathrm{X}\,R^{2}$ and related Ridge probes;
-\item own-view Ridge $R^{2}$ for $X\leftarrow S$, $X\leftarrow P$, and $X\leftarrow[P;S]$;
+\item own-view Ridge $R^{2}$ for $X_m\leftarrow S_m$, $X_m\leftarrow P_m$, and $X_m\leftarrow[P_m;S_m]$ (mean over modalities);
 \item pairwise CKA among shared codes;
 \item UMAP visualisations of $\mathrm{mean}(S)$ and $\mathrm{concat}(P)$.
 \end{enumerate}
 
-\paragraph{How to read $\Delta\mathrm{X}\,R^{2}$.}
-A reliably positive gap means foreign shared codes explain another modality better than foreign private codes---evidence that cross-view signal concentrates in~$S$. Near-zero gaps indicate indistinct roles. Large positive gaps must still be checked against own-view $X\leftarrow P$: if that quantity is strongly negative, private codes have collapsed and the gap is not evidence of healthy privacy. Likewise, moderately high $\mathrm{concat}(P)$ NMI is acceptable when UMAP layouts differ from those of~$S$ and $\Delta\mathrm{X}\,R^{2}$ remains positive; private codes may then carry complementary subtype correlates rather than stolen shared geometry~\citep{levine2013integrated}.
+\paragraph{Cross-view Ridge probes and $\Delta\mathrm{X}\,R^{2}$.}
+Because clustering metrics do not test role assignment, additional probes are required. Following the cross-modal prediction perspective used to diagnose shared versus private factors in multimodal representation learning~\citep{martens2024disentangling}, we fit Ridge regressions that ask how well modality~$A$'s features are predicted from other modalities' shared codes versus private codes. For each target modality~$A$ with the other two modalities $\{B,C\}$, the signed gap
+\begin{equation}
+\Delta\mathrm{X}\,R^{2}_{A}
+\;=\;
+R^{2}\!\left(X_A\leftarrow (S_B,S_C)\right)
+-
+R^{2}\!\left(X_A\leftarrow (P_B,P_C)\right)
+\end{equation}
+is computed separately; the reported $\Delta\mathrm{X}\,R^{2}$ is the mean of $\{\Delta\mathrm{X}\,R^{2}_{A}\}_{A=1}^{3}$.
+Here $(S_B,S_C)$ and $(P_B,P_C)$ denote concatenation of the two \emph{foreign} codes only---not a concatenation of all three modalities' codes with a concatenated multi-omics target.
+A positive gap means foreign shared codes explain~$X_A$ better than foreign private codes---the intended asymmetry. A reliably positive mean gap is evidence that cross-view signal concentrates in~$S$. Near-zero gaps indicate indistinct roles.
+
+A large positive $\Delta\mathrm{X}\,R^{2}$ must still be read together with own-view $X\leftarrow P$. Ridge~$R^{2}$ can be negative when a linear predictor of~$X_m$ from~$P_m$ is worse than predicting the feature-wise mean. We call that regime \emph{poor own-view reconstructability}: private codes carry little linear information about their own modality features.
+A large $\Delta\mathrm{X}\,R^{2}$ can then arise mainly because the foreign-private predictor fails, rather than because foreign shared codes explain cross-view biology under a healthy shared--private split. Informative privacy requires that~$P_m$ remain useful for reconstructing~$X_m$ while remaining weak as a \emph{foreign} predictor of other views. Likewise, moderately high $\mathrm{concat}(P)$ NMI is acceptable when UMAP layouts differ from those of~$S$ and $\Delta\mathrm{X}\,R^{2}$ remains positive; private codes may then carry complementary subtype correlates rather than stolen shared geometry~\citep{levine2013integrated}.
+
+\paragraph{Own-view Ridge~$R^{2}$.}
+Own-view probes are likewise computed \emph{per modality} and then averaged.
+For each $m\in\{1,2,3\}$ we fit separate Ridge regressions
+$X_m\leftarrow S_m$, $X_m\leftarrow P_m$, and $X_m\leftarrow[P_m;S_m]$,
+and report the mean $R^{2}$ over~$m$.
+In particular, the table entry $X\leftarrow P$ is
+$\tfrac{1}{3}\sum_{m}R^{2}(X_m\leftarrow P_m)$,
+\emph{not} a single regression of $\mathrm{concat}_m(X_m)$ from $\mathrm{concat}_m(P_m)$.
+Keeping each assay separate avoids confounding the score by concatenating heterogeneous feature widths and scales into one multi-output problem.
+These scores diagnose poor own-view reconstructability and redundancy within a modality: strongly negative $X\leftarrow P$ is the operational signature of the former, while a private code that reconstructs~$X_m$ as well as or better than the joint $[P;S]$ code suggests that~$P$ is absorbing shared content.
+
+\paragraph{CKA and embeddings.}
+Centred kernel alignment (CKA) summarises linear similarity among shared codes across views. Embedding visualisations (UMAP) provide qualitative evidence of whether subtype geometry lives primarily in~$S$, in~$P$, or in both.
+
+\paragraph{Interpretation rule.}
+Low $\mathrm{concat}(P)$ subtype NMI is not by itself evidence of good disentanglement: private codes may exhibit poor own-view reconstructability, or they may carry complementary subtype-related biology. Models are therefore judged jointly by~$\Delta\mathrm{X}\,R^{2}$, UMAP role separation, and integration NMI on $\mathrm{concat}(P,S)$ or related fused embeddings.
 
 \paragraph{Optional integration gap.}
 An auxiliary quantity $\mathrm{gap}_{S-\mathrm{PS}}=\mathrm{mean}(S)\,\mathrm{NMI}-\mathrm{concat}(P,S)\,\mathrm{NMI}$ asks whether adding private codes hurts or helps the fused clustering embedding. A large positive gap means private content dilutes an already subtype-rich shared code; a negative gap means private codes contribute additional subtype structure to the concatenation. This thesis treats $\mathrm{gap}_{S-\mathrm{PS}}$ as secondary: it is useful context in compact tables, but it does not by itself certify role separation. The primary decomposition probes remain $\Delta\mathrm{X}\,R^{2}$, own-view $X\leftarrow P$, and the comparative UMAP geometries of~$S$ and~$P$.
 
 \subsection{Strengths and limitations}
 
-Table~\ref{tab:method-summary} summarises qualitative trade-offs. Method~1 offers the most explicit information-theoretic story but is heavy: fifteen predictors, two optimisers, and sensitive $(\alpha,\beta,\gamma,\lambda_{\mathrm{priv}})$ knobs. Method~1+VICReg reduces adversary complexity and adds linear independence, yet removing~$k$ weakens the insufficiency constraint on own~$S$. Method~2 is stable and simple, fixing MOCSS's dual-reconstruction flaw directly, but relies on VICReg and contrastive weights to prevent asymmetric collapse. Method~3 provides the strongest clustering-shaped shared target and the clearest empirical $\Delta\mathrm{X}\,R^{2}$ gains, at the cost of dependence on the quality of the offline fused graph and a spectral ceiling below the best concatenation NMI of reconstruction-based models.
+Table~\ref{tab:method-summary} summarises qualitative trade-offs along three axes: how each method reconstructs~$X_m$, how it encourages independence or privacy between~$S$ and~$P$, and the main failure mode to watch for under the probe protocol above.
 
 \begin{table}[htbp]
 \centering
@@ -165,7 +219,7 @@ Table~\ref{tab:method-summary} summarises qualitative trade-offs. Method~1 offer
  & Reconstruction & Independence / privacy & Main risk \\
 \hline
 MOCSS & dual solo $\mathrm{Dec}_S$, $\mathrm{Dec}_P$ & weak elementwise ortho & $P$ steals shared subtype \\
-OMIDIENT & Dirichlet private + MOCSS shared & ortho optional; KL on $P$ & private-path collapse \\
+OMIDIENT & Dirichlet private + MOCSS shared & KL on $P$ & Not explicitly disentangled private and shared sub-types \\
 Method~1 & $h,f,g,k,b$ predictability & adversaries + $b$ & minimax instability; weak concat NMI \\
 M1+VICReg & $h,f,g,b$ + no $k$ & VICReg $P\perp S$ & low $\mathrm{concat}(P)$ $\neq$ disentangling \\
 Method~2 & joint $D([P;S])$ & VICReg + contrastive & needs careful $\lambda$ balance \\
@@ -173,3 +227,6 @@ Method~3 & residual $\mathrm{Dec}(P,\mathrm{stopgrad}(S))$ & spectral $U$ + GRL 
 \hline
 \end{tabular}
 \end{table}
+
+\paragraph{Reading the table.}
+MOCSS's dual solo reconstruction makes each of~$S$ and~$P$ individually sufficient for~$X_m$; under only weak elementwise orthogonality, private codes can store the same subtype-discriminative biology as shared codes (``$P$ steals shared subtype''). OMIDIENT improves the private likelihood with a Dirichlet branch and KL regularisation, but does not add an explicit operational constraint that shared and private subtype content be distinct; role separation is therefore not guaranteed by construction. Method~1 states the intended roles most explicitly through five predictability predictors, yet the two-step minimax training is sensitive to $(\alpha,\beta,\gamma,\lambda_{\mathrm{priv}})$ and often yields weak $\mathrm{concat}(P,S)$ NMI when adversaries dominate. The Method~1+VICReg ablation is stabler and can drive $\mathrm{concat}(P)$ subtype NMI near zero; the table entry ``low $\mathrm{concat}(P)$ $\neq$ disentangling'' warns that this alone is not success---private codes may simply show poor own-view reconstructability (negative $X\leftarrow P$) rather than carrying healthy residual biology, and $\Delta\mathrm{X}\,R^{2}$ may still fail. Method~2's joint decoder removes dual solo reconstruction, but the balance among $\lambda_{\mathrm{rec}}$, $\lambda_{\mathrm{ctr}}$, and $\lambda_{\mathrm{vic}}$ still controls whether one branch becomes uninformative or leaks. Method~3 obtains the clearest $\Delta\mathrm{X}\,R^{2}$ gains by regressing~$\bar{S}$ toward the fused spectral embedding~$U$, yet shared subtype recovery cannot systematically exceed the unsupervised quality of that offline target (the $\mathrm{NMI}(U)$ ceiling), and residual decoding with stop-gradient plus GRL leakage control introduce their own hyperparameter surface.

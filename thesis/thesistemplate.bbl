@@ -35,6 +35,11 @@ Chen, Y., Wen, Y., Xie, C., Chen, X., He, S., Bo, X., and Zhang, Z. (2023).
 \newblock Mocss: Multi-omics data clustering and cancer subtyping via shared and specific representation learning.
 \newblock {\em Iscience}, 26(8).
 
+\bibitem[Ganin et~al., 2016]{ganin2016domain}
+Ganin, Y., Ustinova, E., Ajakan, H., Germain, P., Larochelle, H., Laviolette, F., Marchand, M., and Lempitsky, V. (2016).
+\newblock Domain-adversarial training of neural networks.
+\newblock {\em Journal of Machine Learning Research}, 17(59):1--35.
+
 \bibitem[Goodfellow et~al., 2016]{Goodfellow-et-al-2016}
 Goodfellow, I., Bengio, Y., and Courville, A. (2016).
 \newblock {\em Deep Learning}.

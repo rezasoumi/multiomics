@@ -11,16 +11,15 @@
 \contentsline {section}{Symbols and abbreviations}{7}{section*.5}%
 \contentsline {section}{\numberline {1}Introduction}{9}{section.1}%
 \contentsline {paragraph}{Motivating observation.}{9}{section*.9}%
-\contentsline {subsection}{\numberline {1.1}Research questions}{10}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Objectives and scope}{10}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Contributions}{10}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.1}Objectives and scope}{10}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Research questions}{10}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Contributions}{11}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}Structure of the thesis}{11}{subsection.1.4}%
 \contentsline {section}{\numberline {2}Literature review}{12}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Classical integrative clustering and factorisation}{12}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Deep multi-omics representation learning}{13}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}MOCSS and OMIDIENT}{13}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Shared--private learning beyond multi-omics}{15}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Evaluation practice and the research gap}{15}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.4}Shared--private learning beyond multi-omics}{14}{subsection.2.4}%
 \contentsline {section}{\numberline {3}Background}{16}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Multi-omics profiling in cancer}{16}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}TCGA BRCA and KIRC}{16}{subsection.3.2}%
@@ -29,56 +28,62 @@
 \contentsline {subsection}{\numberline {3.5}Contrastive learning and InfoNCE}{17}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}VICReg and independence regularisation}{17}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Spectral clustering and fused graphs}{17}{subsection.3.7}%
-\contentsline {subsection}{\numberline {3.8}Clustering metrics and assignment}{18}{subsection.3.8}%
-\contentsline {subsection}{\numberline {3.9}Probe metrics for shared--private roles}{18}{subsection.3.9}%
-\contentsline {paragraph}{Interpretation rule.}{18}{section*.10}%
+\contentsline {subsection}{\numberline {3.8}Clustering metrics and assignment}{17}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}Shared--private baselines: MOCSS and OMIDIENT}{18}{subsection.3.9}%
 \contentsline {section}{\numberline {4}Methodology}{19}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Problem formalisation}{19}{subsection.4.1}%
-\contentsline {paragraph}{Shared implementation conventions.}{19}{section*.11}%
-\contentsline {subsection}{\numberline {4.2}Baseline: MOCSS}{19}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Baseline: OMIDIENT}{20}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Method 1: predictability surrogates}{20}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Method 1 with VICReg ablation}{22}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Method 2: joint reconstruction and VICReg}{23}{subsection.4.6}%
-\contentsline {subsection}{\numberline {4.7}Method 3: spectral shared targets with residual private decoding}{24}{subsection.4.7}%
-\contentsline {subsection}{\numberline {4.8}Training protocol}{24}{subsection.4.8}%
-\contentsline {subsection}{\numberline {4.9}Evaluation protocol and interpretation of $\Delta \mathrm {X}\,R^{2}$}{24}{subsection.4.9}%
-\contentsline {paragraph}{How to read $\Delta \mathrm {X}\,R^{2}$.}{26}{section*.16}%
-\contentsline {paragraph}{Optional integration gap.}{26}{section*.17}%
-\contentsline {subsection}{\numberline {4.10}Strengths and limitations}{26}{subsection.4.10}%
-\contentsline {section}{\numberline {5}Results}{28}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Experimental setup}{28}{subsection.5.1}%
-\contentsline {paragraph}{Datasets.}{28}{section*.19}%
-\contentsline {paragraph}{Training and selection.}{28}{section*.21}%
-\contentsline {paragraph}{Compared systems.}{28}{section*.22}%
-\contentsline {subsection}{\numberline {5.2}Shared versus private analysis}{28}{subsection.5.2}%
-\contentsline {paragraph}{MOCSS: private codes steal subtype.}{28}{section*.27}%
-\contentsline {paragraph}{OMIDIENT: collapse rather than verified privacy.}{31}{section*.28}%
-\contentsline {paragraph}{Method 1 and Method 1+VICReg.}{31}{section*.33}%
-\contentsline {paragraph}{Method 2 versus VICReg ablation.}{34}{section*.34}%
-\contentsline {paragraph}{Method 3: clearest $\Delta \mathrm {X}\,R^{2}$ win.}{34}{section*.35}%
-\contentsline {subsection}{\numberline {5.3}Subtyping performance}{35}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Method-wise findings}{35}{subsection.5.4}%
-\contentsline {paragraph}{MOCSS.}{35}{section*.38}%
-\contentsline {paragraph}{OMIDIENT.}{35}{section*.39}%
-\contentsline {paragraph}{Method 1.}{36}{section*.40}%
-\contentsline {paragraph}{Method 1+VICReg.}{36}{section*.41}%
-\contentsline {paragraph}{Method 2.}{36}{section*.42}%
-\contentsline {paragraph}{Method 3.}{36}{section*.43}%
-\contentsline {subsection}{\numberline {5.5}Hyperparameter sweeps}{36}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Discussion}{39}{section.6}%
-\contentsline {subsection}{\numberline {6.1}High NMI without role fidelity}{39}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Why minimising private NMI is the wrong objective}{39}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}What the proposed methods achieve}{40}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Relation to evaluation standards}{41}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Limitations}{41}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Implications for multi-omics representation learning}{42}{subsection.6.6}%
-\contentsline {section}{\numberline {7}Conclusions}{43}{section.7}%
-\contentsline {section}{References}{44}{section*.50}%
-\contentsline {section}{\numberline {A}Method~3 spectral details}{47}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Offline fused spectral target}{47}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Spectral regression}{47}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}Residual private reconstruction}{47}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}View-identity head}{48}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}GRL non-leakage adversary}{48}{subsection.A.5}%
-\contentsline {subsection}{\numberline {A.6}Full Method~3 objective}{48}{subsection.A.6}%
+\contentsline {paragraph}{Shared implementation conventions.}{19}{section*.10}%
+\contentsline {subsection}{\numberline {4.2}Method 1: predictability surrogates}{20}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Method 1 with VICReg ablation}{21}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Method 2: joint reconstruction and VICReg}{21}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Method 2 with OMIDIENT private branch}{24}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Method 3: spectral shared targets with residual private decoding}{24}{subsection.4.6}%
+\contentsline {paragraph}{View-identity head (ID).}{24}{section*.14}%
+\contentsline {paragraph}{GRL leakage adversary (Adv~$\rightarrow $ Cluster).}{25}{section*.15}%
+\contentsline {paragraph}{Objective and ranking.}{25}{section*.16}%
+\contentsline {subsection}{\numberline {4.7}Training protocol}{26}{subsection.4.7}%
+\contentsline {paragraph}{Label-free model selection.}{26}{section*.18}%
+\contentsline {subsection}{\numberline {4.8}Evaluation protocol and shared--private probes}{26}{subsection.4.8}%
+\contentsline {paragraph}{Cross-view Ridge probes and $\Delta \mathrm {X}\,R^{2}$.}{27}{section*.19}%
+\contentsline {paragraph}{Own-view Ridge~$R^{2}$.}{27}{section*.20}%
+\contentsline {paragraph}{CKA and embeddings.}{27}{section*.21}%
+\contentsline {paragraph}{Interpretation rule.}{28}{section*.22}%
+\contentsline {paragraph}{Optional integration gap.}{28}{section*.23}%
+\contentsline {subsection}{\numberline {4.9}Strengths and limitations}{28}{subsection.4.9}%
+\contentsline {paragraph}{Reading the table.}{28}{section*.25}%
+\contentsline {section}{\numberline {5}Results}{30}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Experimental setup}{30}{subsection.5.1}%
+\contentsline {paragraph}{Datasets.}{30}{section*.26}%
+\contentsline {paragraph}{Training and selection.}{30}{section*.28}%
+\contentsline {paragraph}{Compared systems.}{30}{section*.29}%
+\contentsline {subsection}{\numberline {5.2}Shared versus private analysis}{30}{subsection.5.2}%
+\contentsline {paragraph}{Embedding notation.}{31}{section*.30}%
+\contentsline {paragraph}{MOCSS: private codes steal subtype.}{33}{section*.35}%
+\contentsline {paragraph}{OMIDIENT.}{33}{section*.36}%
+\contentsline {paragraph}{Method 1 and Method 1+VICReg.}{36}{section*.41}%
+\contentsline {paragraph}{Method 2 versus VICReg ablation.}{36}{section*.42}%
+\contentsline {paragraph}{Method 3: clearest $\Delta \mathrm {X}\,R^{2}$ win.}{36}{section*.43}%
+\contentsline {subsection}{\numberline {5.3}Subtyping performance}{37}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Results for Individual Methods}{37}{subsection.5.4}%
+\contentsline {paragraph}{MOCSS.}{37}{section*.46}%
+\contentsline {paragraph}{OMIDIENT.}{39}{section*.47}%
+\contentsline {paragraph}{Method 1.}{39}{section*.48}%
+\contentsline {paragraph}{Method 1+VICReg.}{39}{section*.49}%
+\contentsline {paragraph}{Method 2.}{39}{section*.50}%
+\contentsline {paragraph}{Method 3.}{39}{section*.51}%
+\contentsline {subsection}{\numberline {5.5}Hyperparameter sensitivity}{39}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Discussion}{42}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Incompleteness of Shared and Private Representations}{42}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Incomplete objective}{42}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}What the proposed methods achieve}{43}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Relation to evaluation standards}{44}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Limitations}{44}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Conclusions}{46}{section.7}%
+\contentsline {section}{References}{47}{section*.58}%
+\contentsline {section}{\numberline {A}Method~3 spectral details}{50}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Offline fused spectral target}{50}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Spectral regression}{50}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Residual private reconstruction}{50}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}View-identity head}{51}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}GRL non-leakage adversary}{51}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}Full Method~3 objective}{51}{subsection.A.6}%

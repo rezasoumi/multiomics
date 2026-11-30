@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 23:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.8)  30 NOV 2026 01:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2259,7 +2259,7 @@ Package microtype Warning: I cannot find a spacing list for font
 (microtype)                `TS1/ntxtlf/m/n/12' (context: `nonfrench'). Switching off
 (microtype)                spacing for this font on input line 437.
 
-<doclicense-CC-by-nc-sa-88x31.pdf, id=252, 90.3375pt x 31.61812pt>
+<doclicense-CC-by-nc-sa-88x31.pdf, id=240, 90.3375pt x 31.61812pt>
 File: doclicense-CC-by-nc-sa-88x31.pdf Graphic file (type pdf)
 <use doclicense-CC-by-nc-sa-88x31.pdf>
 Package pdftex.def Info: doclicense-CC-by-nc-sa-88x31.pdf  used on input line 437.
@@ -2290,7 +2290,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (Font)              scaled to size 16.41594pt on input line 4.
 
-Underfull \hbox (badness 10000) in paragraph at lines 11--12
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
 
  []
 
@@ -2299,285 +2299,212 @@ Underfull \hbox (badness 10000) in paragraph at lines 11--12
 ] (./thesistemplate.toc
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 12.0pt on input line 5.
- [5{/Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}])
+ [5])
 \tf@toc=\write7
 \openout7 = `thesistemplate.toc'.
 
  [6]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.4pt on input line 22.
+(Font)              scaled to size 14.4pt on input line 24.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 14.4pt on input line 22.
-) [7] [8] (./chapters/01_introduction.tex [9
+(Font)              scaled to size 14.4pt on input line 24.
+) [7{/Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}] [8] (./chapters/01_introduction.tex [9
 
-]
+] [10]) (./chapters/02_literature.tex [11] [12
+
+] [13]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 12.
-
-Overfull \hbox (22.7132pt too wide) in paragraph at lines 20--21
-\T1/ntxtlf/m/n/12 (-20) own-view Ridge $\OML/ntxmi/m/it/12 R[]$\T1/ntxtlf/m/n/12 (-20) , cen-tred ker-nel align-ment (CKA), and em-bed-ding visualisations---
- []
-
-[10]) (./chapters/02_literature.tex [11] [12
-
-] [13] [14]) (./chapters/03_background.tex [15] [16
+(Font)              scaled to size 12.0pt on input line 35.
+ [14]) (./chapters/03_background.tex [15] [16
 
 ] [17]) (./chapters/04_methodology.tex [18]
-Overfull \hbox (7.67384pt too wide) in paragraph at lines 21--22
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 12.0pt on input line 12.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 8.8pt on input line 12.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 6.6pt on input line 12.
+
+Overfull \hbox (7.67384pt too wide) in paragraph at lines 28--29
 \T1/ntxtlf/m/n/12 (-20) are four-layer mul-ti-layer per-cep-trons with $[]$ ac-ti-va-tions and widths $\LMS/ntxsy/m/n/12 ป\OT1/minntx/m/n/12 512\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 256\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 128\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 32\LMS/ntxsy/m/n/12 ผ$\T1/ntxtlf/m/n/12 (-20) .
  []
 
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 8.8pt on input line 39.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.6pt on input line 39.
 [19
 
 ]
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 8.8pt on input line 45.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.6pt on input line 45.
-<figures/M1.png, id=613, 585.18625pt x 409.53pt>
+<figures/M1.png, id=593, 585.18625pt x 409.53pt>
 File: figures/M1.png Graphic file (type png)
 <use figures/M1.png>
-Package pdftex.def Info: figures/M1.png  used on input line 50.
+Package pdftex.def Info: figures/M1.png  used on input line 44.
 (pdftex.def)             Requested size: 395.94681pt x 277.1082pt.
- [20] [21 <./figures/M1.png>]
-<figures/M1_VICReg.png, id=637, 591.20876pt x 442.65375pt>
+ [20 <./figures/M1.png>]
+<figures/M1_VICReg.png, id=612, 591.20876pt x 442.65375pt>
 File: figures/M1_VICReg.png Graphic file (type png)
 <use figures/M1_VICReg.png>
-Package pdftex.def Info: figures/M1_VICReg.png  used on input line 82.
+Package pdftex.def Info: figures/M1_VICReg.png  used on input line 76.
 (pdftex.def)             Requested size: 395.94681pt x 296.46164pt.
- [22 <./figures/M1_VICReg.png>]
-<figures/M2.png, id=645, 587.19376pt x 440.64626pt>
+<figures/M2.png, id=614, 587.19376pt x 440.64626pt>
 File: figures/M2.png Graphic file (type png)
 <use figures/M2.png>
-Package pdftex.def Info: figures/M2.png  used on input line 105.
+Package pdftex.def Info: figures/M2.png  used on input line 99.
 (pdftex.def)             Requested size: 395.94681pt x 297.12753pt.
- [23 <./figures/M2.png>]
-<figures/M3.png, id=662, 778.91pt x 586.19pt>
+ [21] [22 <./figures/M1_VICReg.png>] [23 <./figures/M2.png>] [24]
+<figures/M3.png, id=653, 778.91pt x 586.19pt>
 File: figures/M3.png Graphic file (type png)
 <use figures/M3.png>
-Package pdftex.def Info: figures/M3.png  used on input line 129.
+Package pdftex.def Info: figures/M3.png  used on input line 148.
 (pdftex.def)             Requested size: 395.94681pt x 297.97798pt.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 14.4pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.5pt on input line 138.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 7.9pt on input line 138.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 138.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 138.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.00043pt
-(hyperref)                removed on input line 138.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 138.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 138.
-
-[24] [25 <./figures/M3.png>]
-Underfull \hbox (badness 4899) in paragraph at lines 167--167
+ [25 <./figures/M3.png>] [26] [27]
+Underfull \hbox (badness 4899) in paragraph at lines 221--221
 []|\T1/ntxtlf/m/n/12 (+20) dual solo $[][]$,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 169--169
+Underfull \hbox (badness 10000) in paragraph at lines 223--223
 []|$\OML/ntxmi/m/it/12 h; f; g; k; b$ \T1/ntxtlf/m/n/12 (+20) pre-
  []
 
 
-Underfull \hbox (badness 3623) in paragraph at lines 171--171
+Underfull \hbox (badness 3623) in paragraph at lines 225--225
 []|\T1/ntxtlf/m/n/12 (+20) VICReg + con-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 172--172
+Underfull \hbox (badness 10000) in paragraph at lines 226--226
 []|\T1/ntxtlf/m/n/12 (+20) residual
  []
 
 
-Overfull \hbox (8.65512pt too wide) in paragraph at lines 172--172
+Overfull \hbox (8.65512pt too wide) in paragraph at lines 226--226
 []\LMS/ntxsy/m/n/12 น\OML/ntxmi/m/it/12 P; []\LMS/ntxsy/m/n/12 น\OML/ntxmi/m/it/12 S\LMS/ntxsy/m/n/12 บบ$| 
  []
 
-) (./chapters/05_results.tex [26] [27]
-Overfull \hbox (38.3684pt too wide) in paragraph at lines 27--28
- []\T1/phv/b/n/12 (-20) Training and se-lec-tion.[] \T1/ntxtlf/m/n/12 (-20) En-coders are four-layer $[]$ MLPs with widths $\LMS/ntxsy/m/n/12 ป\OT1/minntx/m/n/12 512\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 256\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 128\OML/ntxmi/m/it/12 ; \OT1/minntx/m/n/12 32\LMS/ntxsy/m/n/12 ผ$\T1/ntxtlf/m/n/12 (-20) .
- []
+) (./chapters/05_results.tex [28] [29] [30
 
-<figures/03_metric_heatmap_ae.png, id=712, 681.5061pt x 346.896pt>
+]
+<figures/03_metric_heatmap_ae.png, id=743, 681.5061pt x 346.896pt>
 File: figures/03_metric_heatmap_ae.png Graphic file (type png)
 <use figures/03_metric_heatmap_ae.png>
-Package pdftex.def Info: figures/03_metric_heatmap_ae.png  used on input line 38.
+Package pdftex.def Info: figures/03_metric_heatmap_ae.png  used on input line 60.
 (pdftex.def)             Requested size: 404.02913pt x 205.65668pt.
-<figures/03_metric_heatmap_omidient.png, id=713, 682.9515pt x 264.14685pt>
+<figures/03_metric_heatmap_omidient.png, id=744, 682.9515pt x 264.14685pt>
 File: figures/03_metric_heatmap_omidient.png Graphic file (type png)
 <use figures/03_metric_heatmap_omidient.png>
-Package pdftex.def Info: figures/03_metric_heatmap_omidient.png  used on input line 45.
+Package pdftex.def Info: figures/03_metric_heatmap_omidient.png  used on input line 67.
 (pdftex.def)             Requested size: 404.02913pt x 156.2685pt.
 
-Overfull \hbox (46.34471pt too wide) in paragraph at lines 54--65
+Overfull \hbox (46.34471pt too wide) in paragraph at lines 76--87
  [][] 
  []
 
 
-Overfull \hbox (50.20796pt too wide) in paragraph at lines 71--79
+Overfull \hbox (50.20796pt too wide) in paragraph at lines 93--101
  [][] 
  []
 
-[28
-
-] [29 <./figures/03_metric_heatmap_ae.png> <./figures/03_metric_heatmap_omidient.png>] [30]
-<figures/01_nmi_bars_ae.png, id=741, 713.66624pt x 304.2567pt>
+[31 <./figures/03_metric_heatmap_ae.png>] [32 <./figures/03_metric_heatmap_omidient.png>]
+<figures/01_nmi_bars_ae.png, id=768, 713.66624pt x 304.2567pt>
 File: figures/01_nmi_bars_ae.png Graphic file (type png)
 <use figures/01_nmi_bars_ae.png>
-Package pdftex.def Info: figures/01_nmi_bars_ae.png  used on input line 89.
+Package pdftex.def Info: figures/01_nmi_bars_ae.png  used on input line 111.
 (pdftex.def)             Requested size: 404.02913pt x 172.2489pt.
-<figures/01_nmi_bars_omidient.png, id=742, 584.6643pt x 304.9794pt>
+<figures/01_nmi_bars_omidient.png, id=769, 584.6643pt x 304.9794pt>
 File: figures/01_nmi_bars_omidient.png Graphic file (type png)
 <use figures/01_nmi_bars_omidient.png>
-Package pdftex.def Info: figures/01_nmi_bars_omidient.png  used on input line 96.
+Package pdftex.def Info: figures/01_nmi_bars_omidient.png  used on input line 118.
 (pdftex.def)             Requested size: 404.02913pt x 210.75246pt.
-<figures/02_scatter_separation_vs_delta_xr2.png, id=743, 501.19244pt x 373.6359pt>
+<figures/02_scatter_separation_vs_delta_xr2.png, id=770, 501.19244pt x 373.6359pt>
 File: figures/02_scatter_separation_vs_delta_xr2.png Graphic file (type png)
 <use figures/02_scatter_separation_vs_delta_xr2.png>
-Package pdftex.def Info: figures/02_scatter_separation_vs_delta_xr2.png  used on input line 103.
+Package pdftex.def Info: figures/02_scatter_separation_vs_delta_xr2.png  used on input line 125.
 (pdftex.def)             Requested size: 404.02913pt x 301.201pt.
-<figures/05_embedding_umap.png, id=744, 606.70665pt x 1711.3536pt>
+<figures/05_embedding_umap.png, id=771, 606.70665pt x 1711.3536pt>
 File: figures/05_embedding_umap.png Graphic file (type png)
 <use figures/05_embedding_umap.png>
-Package pdftex.def Info: figures/05_embedding_umap.png  used on input line 110.
+Package pdftex.def Info: figures/05_embedding_umap.png  used on input line 132.
 (pdftex.def)             Requested size: 165.91444pt x 468.0008pt.
- [31 <./figures/01_nmi_bars_ae.png>] [32 <./figures/01_nmi_bars_omidient.png> <./figures/02_scatter_separation_vs_delta_xr2.png>] [33 <./figures/05_embedding_umap.png>] [34]
-Overfull \hbox (10.91664pt too wide) in paragraph at lines 134--146
+ [33 <./figures/01_nmi_bars_ae.png>] [34 <./figures/01_nmi_bars_omidient.png> <./figures/02_scatter_separation_vs_delta_xr2.png>] [35 <./figures/05_embedding_umap.png>] [36]
+Overfull \hbox (10.91664pt too wide) in paragraph at lines 163--175
  [][] 
  []
 
 
-Overfull \hbox (18.54863pt too wide) in paragraph at lines 154--166
+Overfull \hbox (18.54863pt too wide) in paragraph at lines 183--195
  [][] 
  []
 
-[35]
-<figures/06_sweep_method1.png, id=786, 785.21355pt x 301.3659pt>
+[37] [38]
+<figures/06_sweep_method1.png, id=818, 785.21355pt x 301.3659pt>
 File: figures/06_sweep_method1.png Graphic file (type png)
 <use figures/06_sweep_method1.png>
-Package pdftex.def Info: figures/06_sweep_method1.png  used on input line 194.
+Package pdftex.def Info: figures/06_sweep_method1.png  used on input line 223.
 (pdftex.def)             Requested size: 404.02913pt x 155.0695pt.
-<figures/06_sweep_method1_vicreg.png, id=787, 785.21355pt x 301.3659pt>
+<figures/06_sweep_method1_vicreg.png, id=819, 785.21355pt x 301.3659pt>
 File: figures/06_sweep_method1_vicreg.png Graphic file (type png)
 <use figures/06_sweep_method1_vicreg.png>
-Package pdftex.def Info: figures/06_sweep_method1_vicreg.png  used on input line 201.
+Package pdftex.def Info: figures/06_sweep_method1_vicreg.png  used on input line 230.
 (pdftex.def)             Requested size: 404.02913pt x 155.0695pt.
-<figures/06_sweep_method2.png, id=788, 785.5749pt x 301.3659pt>
+<figures/06_sweep_method2.png, id=820, 785.5749pt x 301.3659pt>
 File: figures/06_sweep_method2.png Graphic file (type png)
 <use figures/06_sweep_method2.png>
-Package pdftex.def Info: figures/06_sweep_method2.png  used on input line 208.
+Package pdftex.def Info: figures/06_sweep_method2.png  used on input line 237.
 (pdftex.def)             Requested size: 404.02913pt x 154.99594pt.
-<figures/06_sweep_method3.png, id=789, 785.5749pt x 301.3659pt>
+<figures/06_sweep_method3.png, id=821, 785.5749pt x 301.3659pt>
 File: figures/06_sweep_method3.png Graphic file (type png)
 <use figures/06_sweep_method3.png>
-Package pdftex.def Info: figures/06_sweep_method3.png  used on input line 215.
+Package pdftex.def Info: figures/06_sweep_method3.png  used on input line 244.
 (pdftex.def)             Requested size: 404.02913pt x 154.99594pt.
-<figures/06_sweep_method2_omidient.png, id=790, 785.21355pt x 301.3659pt>
+<figures/06_sweep_method2_omidient.png, id=822, 785.21355pt x 301.3659pt>
 File: figures/06_sweep_method2_omidient.png Graphic file (type png)
 <use figures/06_sweep_method2_omidient.png>
-Package pdftex.def Info: figures/06_sweep_method2_omidient.png  used on input line 222.
+Package pdftex.def Info: figures/06_sweep_method2_omidient.png  used on input line 251.
 (pdftex.def)             Requested size: 404.02913pt x 155.0695pt.
-<figures/06_sweep_omidient_ortho.png, id=791, 785.5749pt x 301.3659pt>
+<figures/06_sweep_omidient_ortho.png, id=823, 785.5749pt x 301.3659pt>
 File: figures/06_sweep_omidient_ortho.png Graphic file (type png)
 <use figures/06_sweep_omidient_ortho.png>
-Package pdftex.def Info: figures/06_sweep_omidient_ortho.png  used on input line 229.
+Package pdftex.def Info: figures/06_sweep_omidient_ortho.png  used on input line 258.
 (pdftex.def)             Requested size: 404.02913pt x 154.99594pt.
-) (./chapters/06_discussion.tex [36] [37 <./figures/06_sweep_method1.png> <./figures/06_sweep_method1_vicreg.png> <./figures/06_sweep_method2.png>] [38 <./figures/06_sweep_method3.png> <./figures/06_sweep_method2_omidient.png> <./figures/06_sweep_omidient_ortho.png>] [39
+) (./chapters/06_discussion.tex [39] [40 <./figures/06_sweep_method1.png> <./figures/06_sweep_method1_vicreg.png> <./figures/06_sweep_method2.png>] [41 <./figures/06_sweep_method3.png> <./figures/06_sweep_method2_omidient.png> <./figures/06_sweep_omidient_ortho.png>] [42
 
-] [40] [41]) (./chapters/07_conclusion.tex [42]) [43
+] [43]) (./chapters/07_conclusion.tex [44] [45]) [46
 
 ] (./thesistemplate.bbl
-LaTeX Font Info:    Trying to load font information for T1+fvm on input line 42.
+LaTeX Font Info:    Trying to load font information for T1+fvm on input line 47.
  (/Users/rezasoumi/Library/TinyTeX/texmf-dist/tex/latex/bera/t1fvm.fd
 File: t1fvm.fd 2004/09/07 scalable font definitions for T1/fvm.
 )
 LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
-(Font)              scaled to size 9.0pt on input line 42.
- [44
+(Font)              scaled to size 9.0pt on input line 47.
+ [47
 
-] [45]) [46] (./chapters/A_method3_details.tex [47
+] [48]) [49] (./chapters/A_method3_details.tex [50
 
 
-]) [48] (./thesistemplate.aux)
+]) [51] (./thesistemplate.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `thesistemplate.out' has not changed.
-(rerunfilecheck)             Checksum: 17ECD5E116E6FBE985850D2CBAC4A236;12203.
+(rerunfilecheck)             Checksum: 93E489045C06A89A70135B791E7D3E1A;11549.
  ) 
 Here is how much of TeX's memory you used:
- 40947 strings out of 468997
- 735942 string characters out of 5454787
- 1548283 words of memory out of 5000000
- 68886 multiletter control sequences out of 15000+600000
- 715343 words of font info for 259 fonts, out of 8000000 for 9000
+ 40926 strings out of 468997
+ 735278 string characters out of 5454787
+ 1547357 words of memory out of 5000000
+ 68846 multiletter control sequences out of 15000+600000
+ 703832 words of font info for 241 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 132i,12n,135p,2142b,2554s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 132i,12n,135p,1844b,2554s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/bera/fvmr8a.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/tex-gyre/qtmr.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txsym.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/rezasoumi/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on thesistemplate.pdf (48 pages, 2484405 bytes).
+Output written on thesistemplate.pdf (51 pages, 2496507 bytes).
 PDF statistics:
- 1046 PDF objects out of 1200 (max. 8388607)
- 924 compressed objects within 10 object streams
- 215 named destinations out of 1000 (max. 500000)
- 43582 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1086 PDF objects out of 1200 (max. 8388607)
+ 960 compressed objects within 10 object streams
+ 226 named destinations out of 1000 (max. 500000)
+ 43558 words of extra memory for PDF output out of 51595 (max. 10000000)
 
