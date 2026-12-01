@@ -62,11 +62,13 @@ def _aggregate_keys(rows: List[dict], keys: List[str]) -> Dict[str, Any]:
 def aggregate_runs(
     seeds: List[int],
     run_ids: Optional[List[str]] = None,
+    runs: Optional[List[dict]] = None,
 ) -> dict:
-    selected = PAPER_RUNS
+    registry = list(runs) if runs is not None else list(PAPER_RUNS)
+    selected = registry
     if run_ids:
         id_set = set(run_ids)
-        selected = [r for r in PAPER_RUNS if r['id'] in id_set]
+        selected = [r for r in registry if r['id'] in id_set]
 
     summary = {
         'seeds': list(seeds),

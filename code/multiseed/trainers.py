@@ -19,8 +19,19 @@ from multiomics.code.multiseed.paths import (
     seed_run_dir,
 )
 
-DISEASE = 'brca'
+DISEASE = 'brca'  # default; overridden per-run via run['disease']
 TEMPERATURE = 0.4
+
+NUM_CLUST = {'brca': 5, 'kirc': 2, 'kirc_filt': 2, 'lihc': 2, 'coad': 4}
+
+
+def _disease(run: dict) -> str:
+    return run.get('disease', DISEASE)
+
+
+def _n_clusters(run: dict) -> int:
+    d = _disease(run)
+    return int(run.get('n_clusters', NUM_CLUST.get(d, 5)))
 
 
 def _setup_seed(seed: int):
@@ -44,13 +55,13 @@ def _split_data(view_train_concatenate, y_true):
     return X_train, X_val, X_test, y_train, y_val, y_test
 
 
-def _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test):
-    np.save(os.path.join(path, 'train_data_{}'.format(DISEASE)), X_train)
-    np.save(os.path.join(path, 'train_label_{}'.format(DISEASE)), y_train)
-    np.save(os.path.join(path, 'val_data_{}'.format(DISEASE)), X_val)
-    np.save(os.path.join(path, 'val_label_{}'.format(DISEASE)), y_val)
-    np.save(os.path.join(path, 'test_data_{}'.format(DISEASE)), X_test)
-    np.save(os.path.join(path, 'test_label_{}'.format(DISEASE)), y_test)
+def _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease=DISEASE):
+    np.save(os.path.join(path, 'train_data_{}'.format(disease)), X_train)
+    np.save(os.path.join(path, 'train_label_{}'.format(disease)), y_train)
+    np.save(os.path.join(path, 'val_data_{}'.format(disease)), X_val)
+    np.save(os.path.join(path, 'val_label_{}'.format(disease)), y_val)
+    np.save(os.path.join(path, 'test_data_{}'.format(disease)), X_test)
+    np.save(os.path.join(path, 'test_label_{}'.format(disease)), y_test)
 
 
 def _enrich_metrics(metrics: Dict[str, Any], eval_loss=None) -> Dict[str, Any]:
@@ -81,10 +92,10 @@ def _write_metrics(path: str, payload: dict):
         json.dump(_jsonable(payload), f, indent=2)
 
 
-def _already_done(path: str, resume: bool) -> bool:
+def _already_done(path: str, resume: bool, disease: str = DISEASE) -> bool:
     if not resume:
         return False
-    return os.path.isfile(model_path(path)) and os.path.isfile(metrics_path(path))
+    return os.path.isfile(model_path(path, disease)) and os.path.isfile(metrics_path(path))
 
 
 def train_mocss(run: dict, seed: int, epochs: int, batch_size: int, resume: bool) -> str:
@@ -96,14 +107,15 @@ def train_mocss(run: dict, seed: int, epochs: int, batch_size: int, resume: bool
     from multiomics.code.ae.evaluate import evaluate_config
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         view_size=[view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         n_units_1=[512, 256, 128, 32],
@@ -149,17 +161,18 @@ def train_mocss(run: dict, seed: int, epochs: int, batch_size: int, resume: bool
 
     if best_state is None:
         best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     payload = _enrich_metrics(metrics, eval_loss=None)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -180,14 +193,15 @@ def train_method1(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
     from multiomics.code.method1_predictability.hyperparam_tuning import fixed_eval_loss
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         view_size=[view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         n_units_1=[512, 256, 128, 32],
@@ -251,18 +265,19 @@ def train_method1(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
             loss_function, use_gpu, 0, epochs,
         )
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -285,14 +300,15 @@ def train_method1_vicreg(
     from multiomics.code.method1_vicreg_ablation.hyperparam_tuning import fixed_eval_loss
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         view_size=[view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         n_units_1=[512, 256, 128, 32],
@@ -356,18 +372,19 @@ def train_method1_vicreg(
             loss_function, use_gpu, 0, epochs,
         )
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -388,14 +405,15 @@ def train_method2(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
     from multiomics.code.method2_joint_vicreg.hyperparam_tuning import fixed_eval_loss
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         view_size=[view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         n_units_1=[512, 256, 128, 32],
@@ -454,18 +472,19 @@ def train_method2(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
             loss_function, use_gpu, 0, epochs,
         )
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -492,15 +511,16 @@ def train_method2_omidient(
     )
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
     k_groups = int(hp['k_groups'])
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = build_model(
         [view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         k_groups,
@@ -559,18 +579,19 @@ def train_method2_omidient(
             loss_function, use_gpu, 0, epochs,
         )
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False, k_groups=k_groups)
+    metrics = evaluate_config(_disease(run), path, plot=False, k_groups=k_groups)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -586,8 +607,9 @@ def train_omidient(run: dict, seed: int, epochs: int, batch_size: int, resume: b
     from multiomics.code.prod_gamma_dirvae.evaluate import evaluate_config
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
@@ -595,7 +617,7 @@ def train_omidient(run: dict, seed: int, epochs: int, batch_size: int, resume: b
     _setup_seed(seed)
     k_groups = int(hp['k_groups'])
     use_orthogonal = bool(hp['use_orthogonal'])
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         'prod_gamma_dirvae',
         k_groups,
@@ -652,19 +674,20 @@ def train_omidient(run: dict, seed: int, epochs: int, batch_size: int, resume: b
 
     if best_state is None:
         best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_best)
 
     # Pass base_config as folder_name so K parsing ignores seed_* parent layout.
-    metrics = evaluate_config(DISEASE, path, run['base_config'], plot=False)
+    metrics = evaluate_config(_disease(run), path, run['base_config'], plot=False)
     payload = _enrich_metrics(metrics, eval_loss=eval_best)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
         'use_orthogonal': use_orthogonal,
     })
@@ -701,20 +724,21 @@ def train_method3(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
     from multiomics.code.multiseed.paths import repo_results_root
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    num_clust = 5
+    num_clust = _n_clusters(run)
     k_nn, d_pca, r_spec = 15, 50, SPECTRAL_DIM
 
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     # Spectral targets are deterministic (random_state=21); reuse shared cache under results/
     U_all, cluster_all, meta = compute_and_save_targets(
-        DISEASE,
+        _disease(run),
         view1_data,
         view2_data,
         view3_data,
@@ -727,7 +751,7 @@ def train_method3(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
         force=False,
     )
     nmi_u = nmi_on_spectral_U(
-        U_all, _truth_from_label(DISEASE, y_true), num_clust
+        U_all, _truth_from_label(_disease(run), y_true), num_clust
     )
     print('Spectral ceiling nmi_spectral_U = {:.4f} | meta={}'.format(nmi_u, meta))
 
@@ -807,12 +831,12 @@ def train_method3(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
             use_gpu, 0, epochs,
         )
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     metrics['nmi_spectral_U'] = float(nmi_u)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
@@ -820,6 +844,7 @@ def train_method3(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
@@ -844,16 +869,17 @@ def train_method4(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
     )
 
     hp = run['hparams']
+    disease = _disease(run)
     path = ensure_seed_run_dir(run['results_subdir'], run['base_config'], seed)
-    if _already_done(path, resume):
+    if _already_done(path, resume, disease):
         print('Skip (resume): {}'.format(path))
         return path
 
     use_gpu = _use_gpu()
     _setup_seed(seed)
-    num_clust = 5
+    num_clust = _n_clusters(run)
 
-    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(DISEASE)
+    view1_data, view2_data, view3_data, view_train_concatenate, y_true = load_data(_disease(run))
     model = SharedAndSpecificEmbedding(
         view_size=[view1_data.shape[1], view2_data.shape[1], view3_data.shape[1]],
         n_units_1=[512, 256, 128, 32],
@@ -940,18 +966,19 @@ def train_method4(run: dict, seed: int, epochs: int, batch_size: int, resume: bo
         loss_best = float(best_terms.get('val_score', 0.0))
 
     eval_loss = fixed_eval_loss(best_terms)
-    torch.save(best_state, model_path(path))
-    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test)
+    torch.save(best_state, model_path(path, disease))
+    _save_splits(path, X_train, X_val, X_test, y_train, y_val, y_test, disease)
     np.save(os.path.join(path, 'loss.npy'), loss_best)
     np.save(os.path.join(path, 'eval_loss.npy'), eval_loss)
 
-    metrics = evaluate_config(DISEASE, path, plot=False)
+    metrics = evaluate_config(_disease(run), path, plot=False)
     payload = _enrich_metrics(metrics, eval_loss=eval_loss)
     payload.update({
         'run_id': run['id'],
         'method': run['method'],
         'base_config': run['base_config'],
         'seed': int(seed),
+        'disease': disease,
         'val_loss': float(loss_best),
     })
     _write_metrics(path, payload)
