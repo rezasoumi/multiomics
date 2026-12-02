@@ -32,7 +32,7 @@ The main contributions are as follows.
 \begin{enumerate}
 \item A multi-seed evaluation framework for auditing shared--private role assignment in models such as MOCSS and OMIDIENT, combining~$\Delta\mathrm{X}\,R^{2}$, own-view Ridge~$R^{2}$, role-aware UMAP inspection, and integration NMI, with an explicit rule against ranking models by minimising $\mathrm{concat}(P)$ subtype NMI alone.
 \item Three methods designed to enforce shared--private distinction: Method~1 (cross-view predictability with adversaries and private sufficiency), a Method~1+VICReg ablation, Method~2 (joint reconstruction with VICReg and contrastive alignment), and Method~3 (offline fused spectral targets with residual private decoding).
-\item A BRCA and KIRC multi-seed ($n=5$, seeds $\{21,\ldots,25\}$) empirical comparison identifying Method~3 as the clearest winner on~$\Delta\mathrm{X}\,R^{2}$ while remaining competitive on concatenation NMI, and Method~2 as a simpler AE-private alternative preferred over the VICReg ablation when both role separation and integration are considered jointly.
+\item A BRCA multi-seed ($n=30$, seeds $\{21,\ldots,50\}$) empirical comparison identifying Method~3 as the clearest winner on~$\Delta\mathrm{X}\,R^{2}$ while remaining competitive on concatenation NMI, and Method~2 as a simpler AE-private alternative preferred over the VICReg ablation when both role separation and integration are considered jointly.
 \end{enumerate}
 
 \subsection{Structure of the thesis}

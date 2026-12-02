@@ -2,7 +2,7 @@
 
 Training and evaluation results for the methods described in [`shared-representation-method.md`](./shared-representation-method.md). Metrics are reported on the BRCA multi-omics setting used in this repository. **KIRC counterpart:** [`README_kirc.md`](./README_kirc.md) (figures under [`figures_kirc/`](./figures_kirc/)).
 
-**Multi-seed (headline tables):** MOCSS, Method 1, Method 1 VICReg, Method 2 (incl. high-NMI), Method 3 (incl. high-NMI), Method 4, Method 2 + OMIDIENT private, and both OMIDIENT rows report **mean ± sample std** over training seeds `{21, 22, 23, 24, 25}` (n=5). Data splits stay fixed (`random_state=1`). Source: `results/multiseed/summary.json` (`run_multiseed.slurm` / `run_multiseed_m34.slurm`). Top-10 leaderboards and the without-`b_m` appendix remain **single-seed** (seed 21) unless noted.
+**Multi-seed (headline tables):** MOCSS, Method 1, Method 1 VICReg, Method 2 (incl. high-NMI), Method 3 (incl. high-NMI), Method 4, Method 2 + OMIDIENT private, and both OMIDIENT rows report **mean ± sample std** over training seeds `{21…50}` (n=30). Data splits stay fixed (`random_state=1`). Source: `results/multiseed_30/summary.json` (`run_multiseed_30.slurm`). The older 5-seed aggregate remains at `results/multiseed/`. Top-10 leaderboards and the without-`b_m` appendix remain **single-seed** (seed 21) unless noted.
 
 **Private branch (important):** Method 1, Method 1 VICReg ablation, and Method 2 (AE private) use a **MOCSS-style plain AE** for `P_m`. Fair AE-private comparisons are vs **MOCSS (AE)**. **OMIDIENT** uses product-Dirichlet private + MOCSS-style shared. In this repo the published checkpoint `0.0003_0.0005_4` was trained **without** `L_ortho` in `loss_total` (implementation gap); that row is labeled **OMIDIENT (reported / no \(L_\mathrm{ortho}\))**. **OMIDIENT (with \(L_\mathrm{ortho}\))** is the intended objective (λ-sweep below). **Method 2 + OMIDIENT private** mixes Method-2 shared with Dirichlet private — see the separate family table.
 
@@ -85,18 +85,18 @@ Generate on Triton with `sbatch run_viz.slurm` (needs checkpoints / leaderboard 
 
 ## Compact comparison (AE private)
 
-Shared / private diagnostic panel (BRCA). `gap S−PS` = mean(S) NMI − concat(P,S) NMI (large positive ⇒ private hurts integration). `Δ X R²` = R²(X←S_other) − R²(X←P_other). Own-view columns: Ridge R² for \(X_m \leftarrow S_m\) / \(P_m\) / \([P_m;S_m]\) (mean over \(m\)). All rows below are mean ± std over 5 training seeds.
+Shared / private diagnostic panel (BRCA). `gap S−PS` = mean(S) NMI − concat(P,S) NMI (large positive ⇒ private hurts integration). `Δ X R²` = R²(X←S_other) − R²(X←P_other). Own-view columns: Ridge R² for \(X_m \leftarrow S_m\) / \(P_m\) / \([P_m;S_m]\) (mean over \(m\)). All rows below are mean ± std over 30 training seeds (`{21…50}`).
 
 | Config | mean(S) NMI | concat(P) NMI | concat(P,S) NMI | gap S−PS | Δ X R² | X←S own | X←P own | X←[P;S] own | CKA |
 | ------ | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| MOCSS | 0.4181 ± 0.0138 | 0.4656 ± 0.0168 | 0.4607 ± 0.0083 | −0.0427 ± 0.0162 | 0.0445 ± 0.0234 | 0.4035 ± 0.0126 | 0.4812 ± 0.0061 | 0.3626 ± 0.0147 | 0.7605 ± 0.0240 |
-| M1 + `b_m` loss-best (a1.5 b0.7 g0.7 p0.5) | 0.4142 ± 0.0303 | 0.2365 ± 0.0986 | 0.3234 ± 0.0632 | 0.0908 ± 0.0544 | −0.0383 ± 0.0951 | 0.2936 ± 0.0320 | 0.4138 ± 0.0284 | 0.3379 ± 0.0303 | 0.5891 ± 0.1029 |
-| VICReg + `b_m` loss-best (a0.7 b0.5 v0.1 p1.0) | 0.4232 ± 0.0207 | 0.2539 ± 0.0514 | 0.3942 ± 0.0352 | 0.0290 ± 0.0383 | −0.0610 ± 0.0709 | 0.3467 ± 0.0396 | 0.4267 ± 0.0198 | 0.3456 ± 0.0279 | 0.7875 ± 0.0133 |
-| M2 loss-best | 0.4171 ± 0.0280 | 0.3893 ± 0.0336 | 0.4338 ± 0.0328 | −0.0166 ± 0.0299 | 0.0507 ± 0.0444 | 0.3759 ± 0.0128 | 0.4415 ± 0.0035 | 0.3769 ± 0.0034 | 0.7703 ± 0.0233 |
-| M2 high-NMI (r0.5 c0.5 v0.1) | 0.4079 ± 0.0191 | 0.4094 ± 0.0261 | 0.4293 ± 0.0300 | −0.0214 ± 0.0277 | 0.1030 ± 0.0251 | 0.3362 ± 0.0077 | 0.4490 ± 0.0054 | 0.3779 ± 0.0092 | 0.7985 ± 0.0244 |
-| M3 spectral loss-best (s2 r1 c0) | 0.4140 ± 0.0289 | 0.4431 ± 0.0137 | 0.4555 ± 0.0246 | −0.0415 ± 0.0162 | **0.2477 ± 0.0233** | 0.4021 ± 0.0064 | 0.4124 ± 0.0113 | 0.3749 ± 0.0100 | 0.5472 ± 0.0169 |
-| M3 high-NMI (s1.0 r0.5 c0) | 0.3805 ± 0.0259 | 0.4424 ± 0.0426 | 0.4470 ± 0.0347 | −0.0665 ± 0.0426 | 0.1832 ± 0.0331 | 0.3868 ± 0.0080 | 0.3974 ± 0.0147 | 0.3633 ± 0.0107 | 0.4818 ± 0.0368 |
-| M4 invariant loss-best | 0.3913 ± 0.0334 | 0.4019 ± 0.0345 | 0.3916 ± 0.0211 | −0.0003 ± 0.0163 | **0.1734 ± 0.0406** | 0.3234 ± 0.0113 | 0.4243 ± 0.0077 | 0.3537 ± 0.0134 | **0.8261 ± 0.0027** |
+| MOCSS | 0.4230 ± 0.0260 | 0.4534 ± 0.0182 | 0.4584 ± 0.0175 | −0.0353 ± 0.0269 | 0.0535 ± 0.0703 | 0.4056 ± 0.0188 | 0.4821 ± 0.0120 | 0.3629 ± 0.0165 | 0.7573 ± 0.0194 |
+| M1 + `b_m` loss-best (a1.5 b0.7 g0.7 p0.5) | 0.4140 ± 0.0272 | 0.2105 ± 0.0849 | 0.3018 ± 0.0744 | 0.1122 ± 0.0742 | −0.0423 ± 0.1159 | 0.2965 ± 0.0427 | 0.4166 ± 0.0197 | 0.3382 ± 0.0302 | 0.5405 ± 0.1087 |
+| VICReg + `b_m` loss-best (a0.7 b0.5 v0.1 p1.0) | 0.4255 ± 0.0271 | 0.2766 ± 0.0569 | 0.4136 ± 0.0294 | 0.0119 ± 0.0306 | −0.0623 ± 0.0557 | 0.3612 ± 0.0245 | 0.4248 ± 0.0143 | 0.3478 ± 0.0181 | 0.7830 ± 0.0197 |
+| M2 loss-best | 0.4291 ± 0.0255 | 0.3980 ± 0.0314 | 0.4248 ± 0.0317 | 0.0043 ± 0.0428 | 0.0682 ± 0.0472 | 0.3730 ± 0.0165 | 0.4405 ± 0.0073 | 0.3760 ± 0.0111 | 0.7815 ± 0.0204 |
+| M2 high-NMI (r0.5 c0.5 v0.1) | 0.4292 ± 0.0280 | 0.3962 ± 0.0262 | 0.4257 ± 0.0255 | 0.0035 ± 0.0386 | 0.1288 ± 0.0410 | 0.3343 ± 0.0138 | 0.4510 ± 0.0058 | 0.3815 ± 0.0118 | 0.8056 ± 0.0141 |
+| M3 spectral loss-best (s2 r1 c0) | 0.4171 ± 0.0284 | 0.4435 ± 0.0271 | 0.4541 ± 0.0258 | −0.0370 ± 0.0407 | **0.2719 ± 0.0348** | 0.4064 ± 0.0080 | 0.4150 ± 0.0115 | 0.3814 ± 0.0118 | 0.5559 ± 0.0472 |
+| M3 high-NMI (s1.0 r0.5 c0) | 0.3884 ± 0.0332 | 0.4410 ± 0.0299 | 0.4455 ± 0.0305 | −0.0571 ± 0.0473 | 0.2139 ± 0.0476 | 0.3868 ± 0.0100 | 0.3916 ± 0.0194 | 0.3616 ± 0.0167 | 0.5065 ± 0.0343 |
+| M4 invariant loss-best | 0.4084 ± 0.0311 | 0.4192 ± 0.0382 | 0.4213 ± 0.0317 | −0.0129 ± 0.0285 | **0.1756 ± 0.0368** | 0.3248 ± 0.0117 | 0.4247 ± 0.0078 | 0.3567 ± 0.0105 | **0.8273 ± 0.0121** |
 
 ---
 
@@ -104,27 +104,27 @@ Shared / private diagnostic panel (BRCA). `gap S−PS` = mean(S) NMI − concat(
 
 | Method | Best config | concat NMI | s_nmi | ARI | Acc | kNN | eval_loss |
 | ------ | ----------- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MOCSS (AE) | `0.0004_0.0007` | 0.4607 ± 0.0083 | 0.4181 ± 0.0138 | 0.3604 ± 0.0320 | 0.6434 ± 0.0595 | 0.71 ± 0.03 | — |
-| Method 1 (+`b_m`) | `0.0004_0.0007_a1.5_b0.7_g0.7_p0.5_l1.0` | 0.3234 ± 0.0632 | 0.4142 ± 0.0303 | 0.1904 ± 0.0624 | 0.4846 ± 0.0604 | 0.72 ± 0.03 | 1.0825 ± 0.0189 |
-| Method 1 VICReg (+`b_m`) | `0.0004_0.0007_a0.7_b0.5_v0.1_p1.0_l1.0` | 0.3942 ± 0.0352 | 0.4232 ± 0.0207 | 0.2733 ± 0.0695 | 0.5794 ± 0.0726 | 0.73 ± 0.03 | 1.0256 ± 0.0019 |
-| Method 2 | `0.0004_0.0007_r1.5_c0.5_v0.1` | 0.4338 ± 0.0328 | 0.4171 ± 0.0280 | 0.3200 ± 0.0493 | 0.6206 ± 0.0704 | 0.72 ± 0.03 | 0.4726 ± 0.0028 |
-| Method 3 (spectral) | `0.0004_0.0007_s2.0_r1.0_c0.0_v0.1_vw0.5_lk0.5` | 0.4555 ± 0.0246 | 0.4140 ± 0.0289 | 0.3304 ± 0.0472 | 0.6263 ± 0.0494 | 0.72 ± 0.04 | 0.2335 ± 0.0015 |
-| Method 4 (invariant) | `0.0004_0.0007_d0.5_a2.0_r1.0_vw0.5_lk0.5_c0.5_v0.1` | 0.3916 ± 0.0211 | 0.3913 ± 0.0334 | 0.2450 ± 0.0300 | 0.5383 ± 0.0159 | 0.76 ± 0.03 | 0.4930 ± 0.0034 |
+| MOCSS (AE) | `0.0004_0.0007` | 0.4584 ± 0.0175 | 0.4230 ± 0.0260 | 0.3560 ± 0.0372 | 0.6310 ± 0.0476 | 0.71 ± 0.03 | — |
+| Method 1 (+`b_m`) | `0.0004_0.0007_a1.5_b0.7_g0.7_p0.5_l1.0` | 0.3018 ± 0.0744 | 0.4140 ± 0.0272 | 0.1791 ± 0.0569 | 0.4855 ± 0.0528 | 0.69 ± 0.04 | 1.0850 ± 0.0103 |
+| Method 1 VICReg (+`b_m`) | `0.0004_0.0007_a0.7_b0.5_v0.1_p1.0_l1.0` | 0.4136 ± 0.0294 | 0.4255 ± 0.0271 | 0.2923 ± 0.0585 | 0.5743 ± 0.0552 | 0.71 ± 0.03 | 1.0260 ± 0.0031 |
+| Method 2 | `0.0004_0.0007_r1.5_c0.5_v0.1` | 0.4248 ± 0.0317 | 0.4291 ± 0.0255 | 0.2979 ± 0.0463 | 0.5937 ± 0.0591 | 0.72 ± 0.03 | 0.4720 ± 0.0023 |
+| Method 3 (spectral) | `0.0004_0.0007_s2.0_r1.0_c0.0_v0.1_vw0.5_lk0.5` | 0.4541 ± 0.0258 | 0.4171 ± 0.0284 | 0.3445 ± 0.0509 | 0.6490 ± 0.0537 | 0.74 ± 0.04 | 0.2328 ± 0.0013 |
+| Method 4 (invariant) | `0.0004_0.0007_d0.5_a2.0_r1.0_vw0.5_lk0.5_c0.5_v0.1` | 0.4213 ± 0.0317 | 0.4084 ± 0.0311 | 0.2778 ± 0.0359 | 0.5543 ± 0.0332 | 0.75 ± 0.03 | 0.4924 ± 0.0035 |
 
 ---
 
 ## Baseline: MOCSS (AE)
 
-Plain multi-omics contrastive shared–specific autoencoder (same private AE family as Method 1 / Method 2 AE). Config: `0.0004_0.0007`. Winner detail = mean ± std over seeds `{21…25}`.
+Plain multi-omics contrastive shared–specific autoencoder (same private AE family as Method 1 / Method 2 AE). Config: `0.0004_0.0007`. Winner detail = mean ± std over seeds `{21…50}`.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4607 ± 0.0083 | 0.3604 ± 0.0320 | 0.5238 ± 0.0257 | 0.6434 ± 0.0595 | 0.71 ± 0.03 |
-| mean(S) | 0.4181 ± 0.0138 | 0.3138 ± 0.0321 | — | 0.5794 ± 0.0276 | 0.73 ± 0.03 |
+| concat(P,S) | 0.4584 ± 0.0175 | 0.3560 ± 0.0372 | 0.5206 ± 0.0296 | 0.6310 ± 0.0476 | 0.71 ± 0.03 |
+| mean(S) | 0.4230 ± 0.0260 | 0.3055 ± 0.0419 | — | 0.5739 ± 0.0339 | 0.72 ± 0.04 |
 
-Probes: subtype←S_other = 0.7470 ± 0.0086 | X←S R² = −0.1058 ± 0.0377 | X←P R² = −0.1503 ± 0.0294 | Δ(S−P) = 0.0445 ± 0.0234  
-Own-view recon: X←S = 0.4035 ± 0.0126 | X←P = 0.4812 ± 0.0061 | X←[P;S] = 0.3626 ± 0.0147  
-Alignment: cosine = 0.0254 ± 0.0589 | CCA = 0.9778 ± 0.0030 | CKA = 0.7605 ± 0.0240
+Probes: subtype←S_other = 0.7495 ± 0.0204 | X←S R² = −0.0904 ± 0.0557 | X←P R² = −0.1439 ± 0.0344 | Δ(S−P) = 0.0535 ± 0.0703  
+Own-view recon: X←S = 0.4056 ± 0.0188 | X←P = 0.4821 ± 0.0120 | X←[P;S] = 0.3629 ± 0.0165  
+Alignment: cosine = −0.0027 ± 0.0603 | CCA = 0.9757 ± 0.0024 | CKA = 0.7573 ± 0.0194
 
 ---
 
@@ -147,17 +147,17 @@ Package: `code/method1_predictability/` (full predictability with own-network te
 | 9 | `0.0004_0.0007_a1.5_b0.5_g0.7_p0.3_l1.0` | 0.3955 | 0.4725 | 0.2601 | 0.5886 | 0.73 | 1.0656 |
 | 10 | `0.0004_0.0007_a1.0_b0.7_g0.7_p1.0_l1.0` | 0.3938 | 0.4311 | 0.2707 | 0.5771 | 0.66 | 1.0661 |
 
-**Best (eval_loss):** `0.0004_0.0007_a1.5_b0.7_g0.7_p0.5_l1.0` (α=1.5, β=0.7, γ=0.7, λ_priv=0.5, λ_ctr=1.0). Winner detail = mean ± std over seeds `{21…25}` (Top-10 above still single-seed sweep).
+**Best (eval_loss):** `0.0004_0.0007_a1.5_b0.7_g0.7_p0.5_l1.0` (α=1.5, β=0.7, γ=0.7, λ_priv=0.5, λ_ctr=1.0). Winner detail = mean ± std over seeds `{21…50}` (Top-10 above still single-seed sweep).
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.3234 ± 0.0632 | 0.1904 ± 0.0624 | 0.3956 ± 0.0451 | 0.4846 ± 0.0604 | 0.72 ± 0.03 |
-| concat(P) | 0.2365 ± 0.0986 | 0.1405 ± 0.0617 | — | 0.4229 ± 0.0658 | 0.66 ± 0.07 |
-| mean(S) | 0.4142 ± 0.0303 | 0.2899 ± 0.0502 | — | 0.5611 ± 0.0401 | 0.71 ± 0.02 |
+| concat(P,S) | 0.3018 ± 0.0744 | 0.1791 ± 0.0569 | 0.3875 ± 0.0427 | 0.4855 ± 0.0528 | 0.69 ± 0.04 |
+| concat(P) | 0.2105 ± 0.0849 | 0.1179 ± 0.0570 | — | 0.4147 ± 0.0584 | 0.66 ± 0.06 |
+| mean(S) | 0.4140 ± 0.0272 | 0.2993 ± 0.0455 | — | 0.5728 ± 0.0433 | 0.71 ± 0.03 |
 
-Probes: subtype←S_other = 0.7455 ± 0.0358 | X←S R² = 0.0403 ± 0.0860 | X←P R² = 0.0786 ± 0.0669 | Δ(S−P) = −0.0383 ± 0.0951  
-Own-view recon: X←S = 0.2936 ± 0.0320 | X←P = 0.4138 ± 0.0284 | X←[P;S] = 0.3379 ± 0.0303  
-Alignment: cosine = −0.0265 ± 0.0410 | CCA = 0.9735 ± 0.0029 | CKA = 0.5891 ± 0.1029
+Probes: subtype←S_other = 0.7394 ± 0.0235 | X←S R² = 0.0409 ± 0.1010 | X←P R² = 0.0832 ± 0.0418 | Δ(S−P) = −0.0423 ± 0.1159  
+Own-view recon: X←S = 0.2965 ± 0.0427 | X←P = 0.4166 ± 0.0197 | X←[P;S] = 0.3382 ± 0.0302  
+Alignment: cosine = −0.0198 ± 0.0814 | CCA = 0.9754 ± 0.0034 | CKA = 0.5405 ± 0.1087
 
 ---
 
@@ -180,17 +180,17 @@ Package: `code/method1_vicreg_ablation/`. Results: `results/models_brca_method1_
 | 9 | `0.0004_0.0007_a0.3_b0.7_v0.1_p1.0_l1.0` | 0.4558 | 0.4704 | 0.3045 | 0.5429 | 0.68 | 1.0374 |
 | 10 | `0.0004_0.0007_a0.5_b0.5_v0.1_p0.5_l1.0` | 0.3687 | 0.3848 | 0.2038 | 0.4857 | 0.66 | 1.0382 |
 
-**Best (eval_loss):** `0.0004_0.0007_a0.7_b0.5_v0.1_p1.0_l1.0` (α=0.7, β=0.5, λ_vic=0.1, λ_priv=1.0, λ_ctr=1.0). Winner detail = mean ± std over seeds `{21…25}`.
+**Best (eval_loss):** `0.0004_0.0007_a0.7_b0.5_v0.1_p1.0_l1.0` (α=0.7, β=0.5, λ_vic=0.1, λ_priv=1.0, λ_ctr=1.0). Winner detail = mean ± std over seeds `{21…50}`.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.3942 ± 0.0352 | 0.2733 ± 0.0695 | 0.4595 ± 0.0590 | 0.5794 ± 0.0726 | 0.73 ± 0.03 |
-| concat(P) | 0.2539 ± 0.0514 | 0.1307 ± 0.0526 | — | 0.4194 ± 0.0710 | 0.69 ± 0.06 |
-| mean(S) | 0.4232 ± 0.0207 | 0.3175 ± 0.0316 | — | 0.6057 ± 0.0210 | 0.71 ± 0.03 |
+| concat(P,S) | 0.4136 ± 0.0294 | 0.2923 ± 0.0585 | 0.4719 ± 0.0470 | 0.5743 ± 0.0552 | 0.71 ± 0.03 |
+| concat(P) | 0.2766 ± 0.0569 | 0.1569 ± 0.0479 | — | 0.4545 ± 0.0596 | 0.69 ± 0.04 |
+| mean(S) | 0.4255 ± 0.0271 | 0.3109 ± 0.0473 | — | 0.5749 ± 0.0409 | 0.71 ± 0.03 |
 
-Probes: subtype←S_other = 0.7303 ± 0.0231 | X←S R² = −0.0351 ± 0.0539 | X←P R² = 0.0259 ± 0.0286 | Δ(S−P) = −0.0610 ± 0.0709  
-Own-view recon: X←S = 0.3467 ± 0.0396 | X←P = 0.4267 ± 0.0198 | X←[P;S] = 0.3456 ± 0.0279  
-Alignment: cosine = −0.0057 ± 0.0618 | CCA = 0.9800 ± 0.0022 | CKA = 0.7875 ± 0.0133
+Probes: subtype←S_other = 0.7429 ± 0.0196 | X←S R² = −0.0304 ± 0.0399 | X←P R² = 0.0320 ± 0.0362 | Δ(S−P) = −0.0623 ± 0.0557  
+Own-view recon: X←S = 0.3612 ± 0.0245 | X←P = 0.4248 ± 0.0143 | X←[P;S] = 0.3478 ± 0.0181  
+Alignment: cosine = −0.0036 ± 0.0436 | CCA = 0.9774 ± 0.0031 | CKA = 0.7830 ± 0.0197
 
 ---
 
@@ -213,16 +213,16 @@ Package: `code/method2_joint_vicreg/`. Private encoders: plain AE (MOCSS-style).
 | 9 | `0.0004_0.0007_r0.7_c0.7_v0.1` | 0.4551 | 0.4116 | 0.3172 | 0.5771 | 0.73 | 0.4793 |
 | 10 | `0.0004_0.0007_r0.5_c2.0_v0.1` | 0.4551 | 0.4456 | 0.3052 | 0.5714 | 0.73 | 0.4794 |
 
-**Best (eval_loss):** `0.0004_0.0007_r1.5_c0.5_v0.1`. Winner detail = mean ± std over seeds `{21…25}`.
+**Best (eval_loss):** `0.0004_0.0007_r1.5_c0.5_v0.1`. Winner detail = mean ± std over seeds `{21…50}`.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4338 ± 0.0328 | 0.3200 ± 0.0493 | 0.4926 ± 0.0387 | 0.6206 ± 0.0704 | 0.72 ± 0.03 |
-| mean(S) | 0.4171 ± 0.0280 | 0.3331 ± 0.0739 | — | 0.5909 ± 0.0578 | 0.72 ± 0.06 |
+| concat(P,S) | 0.4248 ± 0.0317 | 0.2979 ± 0.0463 | 0.4763 ± 0.0365 | 0.5937 ± 0.0591 | 0.72 ± 0.03 |
+| mean(S) | 0.4291 ± 0.0255 | 0.3185 ± 0.0517 | — | 0.5880 ± 0.0414 | 0.72 ± 0.03 |
 
-Probes: subtype←S_other = 0.7303 ± 0.0190 | X←S R² = −0.0450 ± 0.0345 | X←P R² = −0.0958 ± 0.0101 | Δ(S−P) = 0.0507 ± 0.0444  
-Own-view recon: X←S = 0.3759 ± 0.0128 | X←P = 0.4415 ± 0.0035 | X←[P;S] = 0.3769 ± 0.0034  
-Alignment: cosine = −0.0120 ± 0.0690 | CCA = 0.9772 ± 0.0026 | CKA = 0.7703 ± 0.0233
+Probes: subtype←S_other = 0.7417 ± 0.0214 | X←S R² = −0.0306 ± 0.0343 | X←P R² = −0.0988 ± 0.0230 | Δ(S−P) = 0.0682 ± 0.0472  
+Own-view recon: X←S = 0.3730 ± 0.0165 | X←P = 0.4405 ± 0.0073 | X←[P;S] = 0.3760 ± 0.0111  
+Alignment: cosine = 0.0208 ± 0.0618 | CCA = 0.9766 ± 0.0024 | CKA = 0.7815 ± 0.0204
 
 ---
 
@@ -247,20 +247,19 @@ Package: `code/method3_spectral_graph/` (default code = **v1**; reproduces this 
 | 9 | `0.0004_0.0007_s0.5_r0.5_c0.0_v0.1_vw0.5_lk0.5` | 0.4425 | 0.4229 | 0.3045 | 0.5771 | 0.73 | 0.2422 |
 | 10 | `0.0004_0.0007_s1.5_r0.3_c0.0_v0.1_vw0.5_lk0.5` | 0.4480 | 0.3695 | 0.3310 | 0.6457 | 0.68 | 0.2438 |
 
-**Best (eval_loss):** `0.0004_0.0007_s2.0_r1.0_c0.0_v0.1_vw0.5_lk0.5` (λ_spec=2.0, λ_res=1.0, λ_ctr=0, λ_vic=0.1, λ_view=0.5, λ_leak=0.5). Winner detail = mean ± std over seeds `{21…25}` (Top-10 above still single-seed sweep).
+**Best (eval_loss):** `0.0004_0.0007_s2.0_r1.0_c0.0_v0.1_vw0.5_lk0.5` (λ_spec=2.0, λ_res=1.0, λ_ctr=0, λ_vic=0.1, λ_view=0.5, λ_leak=0.5). Winner detail = mean ± std over seeds `{21…50}` (Top-10 above still single-seed sweep).
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4555 ± 0.0246 | 0.3304 ± 0.0472 | 0.5013 ± 0.0372 | 0.6263 ± 0.0494 | 0.72 ± 0.04 |
-| concat(P) | 0.4431 ± 0.0137 | 0.3252 ± 0.0213 | — | 0.6366 ± 0.0413 | 0.73 ± 0.03 |
-| mean(S) | 0.4140 ± 0.0289 | 0.2824 ± 0.0373 | — | 0.5589 ± 0.0447 | 0.69 ± 0.02 |
+| concat(P,S) | 0.4541 ± 0.0258 | 0.3445 ± 0.0509 | 0.5122 ± 0.0405 | 0.6490 ± 0.0537 | 0.74 ± 0.04 |
+| concat(P) | 0.4435 ± 0.0271 | 0.3419 ± 0.0517 | — | 0.6484 ± 0.0541 | 0.74 ± 0.03 |
+| mean(S) | 0.4171 ± 0.0284 | 0.2845 ± 0.0412 | — | 0.5606 ± 0.0398 | 0.72 ± 0.04 |
 
-Probes: subtype←S_other = 0.7212 ± 0.0146 | X←S R² = 0.1585 ± 0.0139 | X←P R² = −0.0892 ± 0.0184 | Δ(S−P) = **0.2477 ± 0.0233**  
-Own-view recon: X←S = 0.4021 ± 0.0064 | X←P = 0.4124 ± 0.0113 | X←[P;S] = 0.3749 ± 0.0100  
-Alignment: cosine = −0.0080 ± 0.0571 | CCA = 0.9608 ± 0.0053 | CKA = 0.5472 ± 0.0169  
+Probes: subtype←S_other = 0.7278 ± 0.0209 | X←S R² = 0.1646 ± 0.0140 | X←P R² = −0.1073 ± 0.0284 | Δ(S−P) = **0.2719 ± 0.0348**  
+Own-view recon: X←S = 0.4064 ± 0.0080 | X←P = 0.4150 ± 0.0115 | X←[P;S] = 0.3814 ± 0.0118  
+Alignment: cosine = −0.0068 ± 0.0537 | CCA = 0.9634 ± 0.0047 | CKA = 0.5559 ± 0.0472
 `nmi_spectral_U` = 0.3873 ± 0.0000 (fixed spectral target)
-
-**Secondary (high concat NMI config, multi-seed):** `…_s1.0_r0.5_c0.0_…` → concat NMI 0.4470 ± 0.0347 / `s_nmi` 0.3805 ± 0.0259 / Δ X R² 0.1832 ± 0.0331 / CKA 0.4818 ± 0.0368 (single-seed “0.50 NMI” does not hold across seeds).
+**Secondary (high concat NMI config, multi-seed):** `…_s1.0_r0.5_c0.0_…` → concat NMI 0.4455 ± 0.0305 / `s_nmi` 0.3884 ± 0.0332 / Δ X R² 0.2139 ± 0.0476 / CKA 0.5065 ± 0.0343 (single-seed “0.50 NMI” does not hold across seeds).
 
 ---
 
@@ -285,19 +284,18 @@ Package: `code/method4_invariant_cluster/` (default code = **v1**; reproduces th
 | 9 | `0.0004_0.0007_d0.5_a2.0_r0.3_vw0.5_lk0.5_c0.5_v0.1` | 0.3676 | 0.3252 | 0.2190 | 0.5257 | 0.73 | 0.5047 |
 | 10 | `0.0004_0.0007_d0.5_a0.5_r0.5_vw0.5_lk0.5_c0.5_v0.1` | 0.3459 | 0.3547 | 0.1984 | 0.4914 | 0.66 | 0.5065 |
 
-**Best (eval_loss):** `0.0004_0.0007_d0.5_a2.0_r1.0_vw0.5_lk0.5_c0.5_v0.1` (λ_dec=0.5, λ_agree=2.0, λ_res=1.0, …). Winner detail = mean ± std over seeds `{21…25}`.
+**Best (eval_loss):** `0.0004_0.0007_d0.5_a2.0_r1.0_vw0.5_lk0.5_c0.5_v0.1` (λ_dec=0.5, λ_agree=2.0, λ_res=1.0, …). Winner detail = mean ± std over seeds `{21…50}`.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.3916 ± 0.0211 | 0.2450 ± 0.0300 | 0.4340 ± 0.0216 | 0.5383 ± 0.0159 | 0.76 ± 0.03 |
-| concat(P) | 0.4019 ± 0.0345 | 0.2647 ± 0.0345 | — | 0.5440 ± 0.0324 | 0.78 ± 0.03 |
-| mean(S) | 0.3913 ± 0.0334 | 0.2654 ± 0.0381 | — | 0.5429 ± 0.0070 | 0.65 ± 0.05 |
+| concat(P,S) | 0.4213 ± 0.0317 | 0.2778 ± 0.0359 | 0.4597 ± 0.0273 | 0.5543 ± 0.0332 | 0.75 ± 0.03 |
+| concat(P) | 0.4192 ± 0.0382 | 0.2767 ± 0.0491 | — | 0.5625 ± 0.0501 | 0.76 ± 0.04 |
+| mean(S) | 0.4084 ± 0.0311 | 0.2783 ± 0.0412 | — | 0.5512 ± 0.0295 | 0.68 ± 0.04 |
 
-Probes: subtype←S_other = 0.7409 ± 0.0173 | X←S R² = 0.1019 ± 0.0170 | X←P R² = −0.0715 ± 0.0412 | Δ(S−P) = **0.1734 ± 0.0406**  
-Own-view recon: X←S = 0.3234 ± 0.0113 | X←P = 0.4243 ± 0.0077 | X←[P;S] = 0.3537 ± 0.0134  
-Alignment: cosine = 0.1157 ± 0.0785 | CCA = 0.9805 ± 0.0010 | CKA = **0.8261 ± 0.0027**  
-Agreement diagnostics: `agree_symkl_mean` = 0.0066 ± 0.0025 | `entropy_q_bar` = 1.4559 ± 0.0462 (vs \(\ln 5 ≈ 1.61\); not collapsed)
-
+Probes: subtype←S_other = 0.7348 ± 0.0183 | X←S R² = 0.1035 ± 0.0185 | X←P R² = −0.0722 ± 0.0303 | Δ(S−P) = **0.1756 ± 0.0368**  
+Own-view recon: X←S = 0.3248 ± 0.0117 | X←P = 0.4247 ± 0.0078 | X←[P;S] = 0.3567 ± 0.0105  
+Alignment: cosine = 0.1457 ± 0.1035 | CCA = 0.9798 ± 0.0029 | CKA = **0.8273 ± 0.0121**
+Agreement diagnostics: `agree_symkl_mean` = 0.0077 ± 0.0049 | `entropy_q_bar` = 1.4476 ± 0.0625 (vs \(\ln 5 ≈ 1.61\); not collapsed)
 ---
 
 ## Method 2 / OMIDIENT family (separate comparison)
@@ -306,10 +304,10 @@ Dirichlet private (`P`) vs Method-2 AE private. Both OMIDIENT rows keep MOCSS-st
 
 | Method | Best config | mean(S) NMI | concat(P) NMI | concat(P,S) NMI | Δ X R² | X←S own | X←P own | X←[P;S] own | CKA | eval_loss |
 | ------ | ----------- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Method 2 (AE private) | `0.0004_0.0007_r1.5_c0.5_v0.1` | 0.4171 ± 0.0280 | 0.3893 ± 0.0336 | 0.4338 ± 0.0328 | 0.0507 ± 0.0444 | 0.3759 ± 0.0128 | 0.4415 ± 0.0035 | 0.3769 ± 0.0034 | 0.7703 ± 0.0233 | 0.4726 ± 0.0028 |
-| Method 2 + OMIDIENT private | `0.0004_0.0007_r1.5_c0.5_v0.1_k4` | 0.4097 ± 0.0181 | 0.0430 ± 0.0021 | 0.4089 ± 0.0141 | 0.7704 ± 0.0547 | 0.4466 ± 0.0109 | −0.3413 ± 0.0001 | 0.2582 ± 0.0138 | 0.7232 ± 0.0236 | 0.4799 ± 0.0018 |
-| OMIDIENT (reported / no \(L_\mathrm{ortho}\)) | `0.0003_0.0005_4` (K=4) | 0.4262 ± 0.0463 | 0.0390 ± 0.0093 | 0.4297 ± 0.0536 | 1.1137 ± 0.0131 | 0.4270 ± 0.0083 | −0.3416 ± 0.0003 | 0.2430 ± 0.0113 | 0.7572 ± 0.0367 | 0.9642 ± 0.0042 |
-| OMIDIENT (with \(L_\mathrm{ortho}\), λ-best) | `0.0003_0.0005_4_ortho_c2_r1.5_k1_o0.5` | 0.4290 ± 0.0344 | 0.0430 ± 0.0046 | 0.4290 ± 0.0344 | 1.1111 ± 0.0124 | 0.4251 ± 0.0043 | −0.3416 ± 0.0003 | 0.2440 ± 0.0071 | 0.7525 ± 0.0307 | 0.9619 ± 0.0048 |
+| Method 2 (AE private) | `0.0004_0.0007_r1.5_c0.5_v0.1` | 0.4291 ± 0.0255 | 0.3980 ± 0.0314 | 0.4248 ± 0.0317 | 0.0682 ± 0.0472 | 0.3730 ± 0.0165 | 0.4405 ± 0.0073 | 0.3760 ± 0.0111 | 0.7815 ± 0.0204 | 0.4720 ± 0.0023 |
+| Method 2 + OMIDIENT private | `0.0004_0.0007_r1.5_c0.5_v0.1_k4` | 0.4322 ± 0.0281 | 0.0423 ± 0.0029 | 0.4322 ± 0.0257 | 0.7820 ± 0.0349 | 0.4521 ± 0.0077 | −0.3414 ± 0.0002 | 0.2627 ± 0.0109 | 0.7233 ± 0.0205 | 0.4800 ± 0.0025 |
+| OMIDIENT (reported / no \(L_\mathrm{ortho}\)) | `0.0003_0.0005_4` (K=4) | 0.4052 ± 0.0477 | 0.0411 ± 0.0080 | 0.4038 ± 0.0503 | 1.0902 ± 0.0346 | 0.4137 ± 0.0171 | −0.3415 ± 0.0003 | 0.2295 ± 0.0180 | 0.7355 ± 0.0390 | 0.9677 ± 0.0054 |
+| OMIDIENT (with \(L_\mathrm{ortho}\), λ-best) | `0.0003_0.0005_4_ortho_c2_r1.5_k1_o0.5` | 0.4086 ± 0.0448 | 0.0402 ± 0.0088 | 0.4089 ± 0.0435 | 1.0918 ± 0.0347 | 0.4116 ± 0.0184 | −0.3414 ± 0.0003 | 0.2275 ± 0.0185 | 0.7345 ± 0.0352 | 0.9657 ± 0.0043 |
 
 ### Method 2 + OMIDIENT private — top 10 / detail
 
@@ -328,43 +326,41 @@ Package: `code/method2_omidient_private/`. Rank: `eval_loss = L_recon + L_ctr` (
 | 9 | `0.0004_0.0007_r1.5_c1.0_v1.0_k4` | 0.3946 | 0.3946 | 0.2719 | 0.5657 | 0.80 | 0.4961 |
 | 10 | `0.0004_0.0007_r0.3_c0.7_v0.1_k4` | 0.4661 | 0.4661 | 0.3677 | 0.6343 | 0.68 | 0.4978 |
 
-**Best (eval_loss):** `0.0004_0.0007_r1.5_c0.5_v0.1_k4`. Winner detail = mean ± std over seeds `{21…25}`.
+**Best (eval_loss):** `0.0004_0.0007_r1.5_c0.5_v0.1_k4`. Winner detail = mean ± std over seeds `{21…50}`.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4089 ± 0.0141 | 0.2860 ± 0.0235 | 0.4669 ± 0.0171 | 0.5886 ± 0.0361 | 0.73 ± 0.03 |
-| concat(P) | 0.0430 ± 0.0021 | 0.0120 ± 0.0018 | — | 0.2891 ± 0.0051 | 0.50 ± 0.00 |
-| mean(S) | 0.4097 ± 0.0181 | 0.2954 ± 0.0333 | — | 0.5966 ± 0.0433 | 0.73 ± 0.04 |
+| concat(P,S) | 0.4322 ± 0.0257 | 0.3203 ± 0.0520 | 0.4931 ± 0.0419 | 0.5952 ± 0.0546 | 0.72 ± 0.04 |
+| concat(P) | 0.0423 ± 0.0029 | 0.0116 ± 0.0029 | — | 0.2893 ± 0.0044 | 0.50 ± 0.00 |
+| mean(S) | 0.4322 ± 0.0281 | 0.3208 ± 0.0525 | — | 0.5968 ± 0.0552 | 0.72 ± 0.04 |
 
-Probes: subtype←S_other = 0.7394 ± 0.0324 | X←S R² = −0.0987 ± 0.0547 | X←P R² = −0.8691 ± 0.0003 | Δ(S−P) = 0.7704 ± 0.0547  
-Own-view recon: X←S = 0.4466 ± 0.0109 | X←P = −0.3413 ± 0.0001 | X←[P;S] = 0.2582 ± 0.0138  
-Alignment: cosine = −0.0057 ± 0.0212 | CCA = 0.9729 ± 0.0027 | CKA = 0.7232 ± 0.0236
-
+Probes: subtype←S_other = 0.7394 ± 0.0252 | X←S R² = −0.0874 ± 0.0347 | X←P R² = −0.8694 ± 0.0005 | Δ(S−P) = 0.7820 ± 0.0349  
+Own-view recon: X←S = 0.4521 ± 0.0077 | X←P = −0.3414 ± 0.0002 | X←[P;S] = 0.2627 ± 0.0109  
+Alignment: cosine = 0.0058 ± 0.0556 | CCA = 0.9729 ± 0.0024 | CKA = 0.7233 ± 0.0205
 ### OMIDIENT (reported / no \(L_\mathrm{ortho}\))
 
-Config `0.0003_0.0005_4`. Trained with `L = L_ctr + 0.7 L_recon + KL` only — `orthogonal_loss` was **not** in `loss_total` (gap vs intended OMIDIENT / MOCSS-style coupling). Numbers below = mean ± std over seeds `{21…25}` (n=5), not the single published checkpoint.
+Config `0.0003_0.0005_4`. Trained with `L = L_ctr + 0.7 L_recon + KL` only — `orthogonal_loss` was **not** in `loss_total` (gap vs intended OMIDIENT / MOCSS-style coupling). Numbers below = mean ± std over seeds `{21…50}` (n=30), not the single published checkpoint.
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4297 ± 0.0536 | 0.3360 ± 0.0305 | 0.5074 ± 0.0220 | 0.5989 ± 0.0219 | 0.72 ± 0.02 |
-| concat(P) | 0.0390 ± 0.0093 | 0.0085 ± 0.0085 | — | 0.2846 ± 0.0102 | 0.50 ± 0.00 |
-| mean(S) | 0.4262 ± 0.0463 | 0.3281 ± 0.0299 | — | 0.5943 ± 0.0277 | 0.73 ± 0.04 |
+| concat(P,S) | 0.4038 ± 0.0503 | 0.2875 ± 0.0625 | 0.4699 ± 0.0460 | 0.5674 ± 0.0506 | 0.71 ± 0.04 |
+| concat(P) | 0.0411 ± 0.0080 | 0.0094 ± 0.0069 | — | 0.2863 ± 0.0114 | 0.50 ± 0.00 |
+| mean(S) | 0.4052 ± 0.0477 | 0.2873 ± 0.0608 | — | 0.5678 ± 0.0505 | 0.71 ± 0.04 |
 
-Probes: subtype←S_other = 0.7364 ± 0.0196 | X←S R² = 0.2444 ± 0.0130 | X←P R² = −0.8693 ± 0.0005 | Δ(S−P) = 1.1137 ± 0.0131  
-Own-view recon: X←S = 0.4270 ± 0.0083 | X←P = −0.3416 ± 0.0003 | X←[P;S] = 0.2430 ± 0.0113  
-Alignment: cosine = −0.0442 ± 0.1202 | CCA = 0.9385 ± 0.0084 | CKA = 0.7572 ± 0.0367
-
+Probes: subtype←S_other = 0.7523 ± 0.0218 | X←S R² = 0.2209 ± 0.0346 | X←P R² = −0.8694 ± 0.0007 | Δ(S−P) = 1.0902 ± 0.0346  
+Own-view recon: X←S = 0.4137 ± 0.0171 | X←P = −0.3415 ± 0.0003 | X←[P;S] = 0.2295 ± 0.0180  
+Alignment: cosine = 0.0177 ± 0.1793 | CCA = 0.9386 ± 0.0073 | CKA = 0.7355 ± 0.0390
 ### OMIDIENT (with \(L_\mathrm{ortho}\), λ-sweep best)
 
 Intended OMIDIENT-style objective: `L = λ_ctr L_ctr + λ_recon L_recon + λ_kl KL + λ_ortho L_ortho`. Fixed `lr=0.0003`, `wd=0.0005`, `K=4`; sweep λ. Rank: unweighted `L_ctr + L_recon + KL`.
 
-**Best (eval_loss):** `0.0003_0.0005_4_ortho_c2_r1.5_k1_o0.5` (λ_ctr=2.0, λ_recon=1.5, λ_kl=1.0, λ_ortho=0.5). Winner detail = mean ± std over seeds `{21…25}` (Top-10 below still single-seed λ-sweep).
+**Best (eval_loss):** `0.0003_0.0005_4_ortho_c2_r1.5_k1_o0.5` (λ_ctr=2.0, λ_recon=1.5, λ_kl=1.0, λ_ortho=0.5). Winner detail = mean ± std over seeds `{21…50}` (Top-10 below still single-seed λ-sweep).
 
 | | nmi | ari | f_score | acc | knn |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| concat(P,S) | 0.4290 ± 0.0344 | 0.3074 ± 0.0424 | 0.4824 ± 0.0323 | 0.5760 ± 0.0260 | 0.70 ± 0.03 |
-| concat(P) | 0.0430 ± 0.0046 | 0.0119 ± 0.0044 | — | 0.2891 ± 0.0051 | 0.50 ± 0.00 |
-| mean(S) | 0.4290 ± 0.0344 | 0.3074 ± 0.0424 | — | 0.5760 ± 0.0260 | 0.71 ± 0.05 |
+| concat(P,S) | 0.4089 ± 0.0435 | 0.2928 ± 0.0501 | 0.4718 ± 0.0381 | 0.5739 ± 0.0411 | 0.70 ± 0.03 |
+| concat(P) | 0.0402 ± 0.0088 | 0.0089 ± 0.0066 | — | 0.2857 ± 0.0105 | 0.50 ± 0.00 |
+| mean(S) | 0.4086 ± 0.0448 | 0.2943 ± 0.0536 | — | 0.5728 ± 0.0427 | 0.70 ± 0.04 |
 
 | Rank | Config | NMI | s_nmi | ARI | Acc | kNN | eval_loss |
 | ---: | ------ | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -379,39 +375,39 @@ Intended OMIDIENT-style objective: `L = λ_ctr L_ctr + λ_recon L_recon + λ_kl 
 | 9 | `…_ortho_c1_r0.7_k2_o1` | 0.4086 | 0.4241 | 0.3339 | 0.6343 | 0.75 | 0.9604 |
 | 10 | `…_ortho_c2_r1.5_k1_o2` | 0.4609 | 0.4609 | 0.3761 | 0.6343 | 0.68 | 0.9612 |
 
-Probes (best, multi-seed): subtype←S_other = 0.7500 ± 0.0186 | X←S R² = 0.2418 ± 0.0123 | X←P R² = −0.8693 ± 0.0004 | Δ(S−P) = 1.1111 ± 0.0124  
-Own-view recon: X←S = 0.4251 ± 0.0043 | X←P = −0.3416 ± 0.0003 | X←[P;S] = 0.2440 ± 0.0071  
-Alignment: cosine = −0.0361 ± 0.1128 | CCA = 0.9374 ± 0.0086 | CKA = 0.7525 ± 0.0307
+Probes (best, multi-seed): subtype←S_other = 0.7540 ± 0.0206 | X←S R² = 0.2225 ± 0.0346 | X←P R² = −0.8693 ± 0.0007 | Δ(S−P) = 1.0918 ± 0.0347  
+Own-view recon: X←S = 0.4116 ± 0.0184 | X←P = −0.3414 ± 0.0003 | X←[P;S] = 0.2275 ± 0.0185  
+Alignment: cosine = 0.0131 ± 0.1703 | CCA = 0.9375 ± 0.0069 | CKA = 0.7345 ± 0.0352
 
 ---
 
 ## Analysis
 
-Reading the BRCA numbers as a shared/private **decomposition** problem (not just “higher NMI”). Unless noted, AE / OMIDIENT figures below are **multi-seed means** (n=5).
+Reading the BRCA numbers as a shared/private **decomposition** problem (not just “higher NMI”). Unless noted, AE / OMIDIENT figures below are **multi-seed means** (n=30).
 
 **MOCSS — private steals shared.**  
-`concat(P) ≈ concat(P,S) ≈ 0.46` while `mean(S) ≈ 0.42`. Under dual solo reconstruction, the AE private branch is strong enough to absorb subtype/shared biology. That is leakage into \(P\), not a clean split.
+`concat(P) ≈ concat(P,S) ≈ 0.45–0.46` while `mean(S) ≈ 0.42`. Under dual solo reconstruction, the AE private branch is strong enough to absorb subtype/shared biology. That is leakage into \(P\), not a clean split.
 
 **VICReg + `b_m` — best AE-private compromise, still not a clear win over MOCSS.**  
-Best AE-private control of the split (gap ~0.03, strong CKA ~0.79, usable concat). But it does **not** beat MOCSS on `concat(P,S)` NMI (0.394 ± 0.035 vs 0.461 ± 0.008) and is only tied/slightly ahead on `mean(S)` (0.423 vs 0.418). Better hygiene / less collapse than Method 1; not a decisive clustering upgrade over MOCSS.
+Best AE-private control of the split (gap ~0.03, strong CKA ~0.79, usable concat). But it does **not** beat MOCSS on `concat(P,S)` NMI (0.4136 ± 0.0294 vs 0.4584 ± 0.0175) and is only tied/slightly ahead on `mean(S)` (0.4255 ± 0.0271 vs 0.4230 ± 0.0260). Better hygiene / less collapse than Method 1; not a decisive clustering upgrade over MOCSS.
 
 **Method 1 + `b_m` — subtype coding ≠ reconstruction coding; high seed variance.**  
-M1+`b_m` has `mean(S)` NMI (0.41) &gt; `concat(P)` NMI (0.24 ± 0.10), so \(S\) carries more **subtype** structure than \(P\) on average. Multi-seed Δ X R² is near a wash (−0.04 ± 0.10), not the old single-seed −0.19; concat NMI is also weaker and noisier (0.32 ± 0.06). Clustering NMI and Ridge R² remain different axes. VICReg+`b_m` is stabler (Δ ≈ −0.06 ± 0.07).
+M1+`b_m` has `mean(S)` NMI (0.4140 ± 0.0272) &gt; `concat(P)` NMI (0.2105 ± 0.0849), so \(S\) carries more **subtype** structure than \(P\) on average. Multi-seed Δ X R² is near a wash (−0.0423 ± 0.1159), not the old single-seed −0.19; concat NMI is also weaker and noisier (0.3018 ± 0.0744). Clustering NMI and Ridge R² remain different axes. VICReg+`b_m` is stabler (Δ ≈ −0.0623 ± 0.0557).
 
 **Method 2 — not working as intended.**  
-It behaves like a **cleaner MOCSS**: joint \(D([P,S])\) + VICReg improve training and alignment, but `concat(P)` stays high (~0.39) and the gap stays near zero/negative. Why: VICReg only soft-penalizes linear \(P\)–\(S\) dependence, and joint recon still allows both codes to carry overlapping content as long as the concat decoder succeeds. There is no operational definition that forces cross-view content into \(S\) and residual into \(P\) (unlike Method 1’s `f`/`g`/`k`/`b`). So independence + joint recon do not really separate shared from private. (M2’s *positive* Δ X R² is mostly foreign \(P\) failing at cross-view \(X\), not foreign \(S\) succeeding.)
+It behaves like a **cleaner MOCSS**: joint \(D([P,S])\) + VICReg improve training and alignment, but `concat(P)` stays high (~0.40) and the gap stays near zero/negative. Why: VICReg only soft-penalizes linear \(P\)–\(S\) dependence, and joint recon still allows both codes to carry overlapping content as long as the concat decoder succeeds. There is no operational definition that forces cross-view content into \(S\) and residual into \(P\) (unlike Method 1’s `f`/`g`/`k`/`b`). So independence + joint recon do not really separate shared from private. (M2’s *positive* Δ X R² is mostly foreign \(P\) failing at cross-view \(X\), not foreign \(S\) succeeding.)
 
 **OMIDIENT (reported / no \(L_\mathrm{ortho}\)) — uncoupled paths; single-seed “0.50 NMI” does not hold.**  
-Training omits `L_ortho`, so \(P\) and \(S\) have **no direct coupling**. Across seeds, `concat(P)≈0.04` and `mean(S)≈0.43±0.05` (not the optimistic single-checkpoint ~0.50). That is still a strong private-weak / shared-carrying pattern from **path separation**, not a verified shared/private theory win. Treat \(S\) as a contrastive multi-view code that can mix private detail.
+Training omits `L_ortho`, so \(P\) and \(S\) have **no direct coupling**. Across seeds, `concat(P)≈0.04` and `mean(S)≈0.4052 ± 0.0477` (not the optimistic single-checkpoint ~0.50). That is still a strong private-weak / shared-carrying pattern from **path separation**, not a verified shared/private theory win. Treat \(S\) as a contrastive multi-view code that can mix private detail.
 
 **OMIDIENT (with \(L_\mathrm{ortho}\)) — intended-style; similar multi-seed level to no-ortho.**  
-With ortho (λ-best), multi-seed `concat(P,S)≈mean(S)≈0.43` and `concat(P)≈0.04` — essentially the same shared NMI band as no-ortho once variance is included. Dirichlet still keeps \(P\) subtype-weak; the dramatic single-seed gap between “0.50 no-ortho” and “0.45 ortho” shrinks under re-seeding.
+With ortho (λ-best), multi-seed `concat(P,S)≈0.4089 ± 0.0435`, `mean(S)≈0.4086 ± 0.0448`, and `concat(P)≈0.04` — essentially the same shared NMI band as no-ortho once variance is included. Dirichlet still keeps \(P\) subtype-weak; the dramatic single-seed gap between “0.50 no-ortho” and “0.45 ortho” shrinks under re-seeding.
 
 **Realization — reconstruction training ≠ clustering objective.**  
 In MOCSS/OMIDIENT, reconstruction (+ ortho / contrastive / …) is a **self-supervised proxy** used to shape \(S\) and \(P\); the paper-level end task is **unsupervised subtyping** (KMeans on fused latents → NMI). Those two are **not automatically coordinated**: embeddings that are good for reconstructing \(X\) need not be geometry that KMeans likes, and vice versa. Diagnostics make that mismatch concrete, e.g.:
 
-- **VICReg + `b_m` (best AE split so far):** lowest `concat(P)` NMI among AE methods (~0.25) with still-high `mean(S)` NMI (~0.42) and solid own-view recon (X←S ≈ 0.35, X←P ≈ 0.43, X←[P;S] ≈ 0.35) — closest to the intended definition (\(S\) subtype-rich, \(P\) less so, both still reconstructive within view). **Even this run lacks cross-view reconstruction**: Δ X R² ≈ −0.06, so foreign codes barely help predict \(X_A\).
-- **M1 + `b_m`:** `concat(P)` NMI ~0.24 ± 0.10, own-view X←P R² ≈ 0.41 — \(P\) is **recon-friendly, not subtype-cluster-friendly**; own-shared X←S ≈ 0.29.
+- **VICReg + `b_m` (best AE split so far):** lowest `concat(P)` NMI among AE methods (~0.28) with still-high `mean(S)` NMI (~0.43) and solid own-view recon (X←S ≈ 0.36, X←P ≈ 0.42, X←[P;S] ≈ 0.35) — closest to the intended definition (\(S\) subtype-rich, \(P\) less so, both still reconstructive within view). **Even this run lacks cross-view reconstruction**: Δ X R² ≈ −0.0623 ± 0.0557, so foreign codes barely help predict \(X_A\).
+- **M1 + `b_m`:** `concat(P)` NMI ~0.2105 ± 0.0849, own-view X←P R² ≈ 0.42 — \(P\) is **recon-friendly, not subtype-cluster-friendly**; own-shared X←S ≈ 0.30.
 - **MOCSS:** high `concat(P)` / `concat(P,S)` NMI, yet cross-view X←S / X←P R² both **negative**, while own-view X←P R² ≈ 0.48 is the strongest AE private recon — **cluster-friendly codes need not be cross-view reconstructive**.
 - **Dirichlet \(P\)** (OMIDIENT / M2+OMI): own-view X←P R² ≈ −0.34 with `concat(P)` NMI ≈ 0.04 — private is neither subtype- nor (linearly) recon-useful; \(S\) carries almost all own-view recon.
 

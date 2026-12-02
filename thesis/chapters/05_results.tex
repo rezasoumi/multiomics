@@ -2,7 +2,7 @@
 \section{Results}
 \label{sec:results}
 
-This chapter reports empirical findings on TCGA BRCA. Shared--private diagnostics are presented before subtyping leaderboards, reflecting the thesis claim that integration NMI alone is an incomplete success criterion. All headline numbers are mean~$\pm$~sample standard deviation over five training seeds $\{21,22,23,24,25\}$ unless noted. KIRC is described in the setup but numerical KIRC results are deferred to a later revision.
+This chapter reports empirical findings on TCGA BRCA. Shared--private diagnostics are presented before subtyping leaderboards, reflecting the thesis claim that integration NMI alone is an incomplete success criterion. All headline numbers are mean~$\pm$~sample standard deviation over thirty training seeds $\{21,\ldots,50\}$ unless noted. KIRC is described in the setup but numerical KIRC results are deferred to a later revision.
 
 \subsection{Experimental setup}
 
@@ -71,40 +71,40 @@ Figure~\ref{fig:umap} provides the qualitative counterpart: UMAP layouts of $\ma
 
 \begin{table}[htbp]
 \centering
-\caption{Shared--private diagnostic panel on BRCA (AE private). Mean~$\pm$~std over seeds $\{21,\ldots,25\}$.}
+\caption{Shared--private diagnostic panel on BRCA (AE private). Mean~$\pm$~std over seeds $\{21,\ldots,50\}$.}
 \label{tab:shared-private-ae}
 \begin{tabular}{lcccc}
 \hline
 Method & mean$(S)$ NMI & $\mathrm{concat}(P)$ NMI & $\mathrm{concat}(P,S)$ NMI & $\Delta\mathrm{X}\,R^{2}$ \\
 \hline
-MOCSS & $0.418\pm0.014$ & $0.466\pm0.017$ & $0.461\pm0.008$ & $0.045\pm0.023$ \\
-M1+$b_m$ & $0.414\pm0.030$ & $0.237\pm0.099$ & $0.323\pm0.063$ & $-0.038\pm0.095$ \\
-M1+VICReg+$b_m$ & $0.423\pm0.021$ & $0.254\pm0.051$ & $0.394\pm0.035$ & $-0.061\pm0.071$ \\
-Method~2 & $0.417\pm0.028$ & $0.389\pm0.034$ & $0.434\pm0.033$ & $0.051\pm0.044$ \\
-Method~3 & $0.414\pm0.029$ & $0.443\pm0.014$ & $0.456\pm0.025$ & $0.248\pm0.023$ \\
+MOCSS & $0.423\pm0.026$ & $0.453\pm0.018$ & $0.458\pm0.018$ & $0.054\pm0.070$ \\
+M1+$b_m$ & $0.414\pm0.027$ & $0.210\pm0.085$ & $0.302\pm0.074$ & $-0.042\pm0.116$ \\
+M1+VICReg+$b_m$ & $0.426\pm0.027$ & $0.277\pm0.057$ & $0.414\pm0.029$ & $-0.062\pm0.056$ \\
+Method~2 & $0.429\pm0.025$ & $0.398\pm0.031$ & $0.425\pm0.032$ & $0.068\pm0.047$ \\
+Method~3 & $0.417\pm0.028$ & $0.443\pm0.027$ & $0.454\pm0.026$ & $0.272\pm0.035$ \\
 \hline
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Shared--private diagnostic panel on BRCA (OMIDIENT family). Mean~$\pm$~std over seeds $\{21,\ldots,25\}$.}
+\caption{Shared--private diagnostic panel on BRCA (OMIDIENT family). Mean~$\pm$~std over seeds $\{21,\ldots,50\}$.}
 \label{tab:shared-private-omid}
 \begin{tabular}{lcccc}
 \hline
 Method & mean$(S)$ NMI & $\mathrm{concat}(P)$ NMI & $\mathrm{concat}(P,S)$ NMI & $\Delta\mathrm{X}\,R^{2}$ \\
 \hline
-OMIDIENT & $0.426\pm0.046$ & $0.039\pm0.009$ & $0.430\pm0.054$ & $1.114\pm0.013$ \\
-M2+OMID.\ private & $0.410\pm0.018$ & $0.043\pm0.002$ & $0.409\pm0.014$ & $0.770\pm0.055$ \\
+OMIDIENT & $0.405\pm0.048$ & $0.041\pm0.008$ & $0.404\pm0.050$ & $1.090\pm0.035$ \\
+M2+OMID.\ private & $0.432\pm0.028$ & $0.042\pm0.003$ & $0.432\pm0.026$ & $0.782\pm0.035$ \\
 \hline
 \end{tabular}
 \end{table}
 
 \paragraph{MOCSS: private codes steal subtype.}
-For MOCSS, $\mathrm{concat}(P)$ NMI ($0.466\pm0.017$) is essentially tied with $\mathrm{concat}(P,S)$ ($0.461\pm0.008$) and exceeds mean$(S)$ ($0.418\pm0.014$). The cross-view gap is only $\Delta\mathrm{X}\,R^{2}=0.045\pm0.023$, indicating weak preference for foreign shared codes over foreign private codes. Own-view Ridge scores reinforce the redundancy story: $X\leftarrow P$ ($0.481\pm0.006$) exceeds $X\leftarrow S$ ($0.404\pm0.013$), so private codes are highly reconstructive of the full input. Figure~\ref{fig:nmi-ae} visualises the NMI pattern; Figure~\ref{fig:umap} shows subtype geometry clearly present in MOCSS private embeddings. High unsupervised integration NMI therefore does \emph{not} imply that~$S$ and~$P$ play distinct roles.
+For MOCSS, $\mathrm{concat}(P)$ NMI ($0.453\pm0.018$) is essentially tied with $\mathrm{concat}(P,S)$ ($0.458\pm0.018$) and exceeds mean$(S)$ ($0.423\pm0.026$). The cross-view gap is only $\Delta\mathrm{X}\,R^{2}=0.054\pm0.070$, indicating weak preference for foreign shared codes over foreign private codes. Own-view Ridge scores reinforce the redundancy story: $X\leftarrow P$ ($0.482\pm0.012$) exceeds $X\leftarrow S$ ($0.406\pm0.019$), so private codes are highly reconstructive of the full input. Figure~\ref{fig:nmi-ae} visualises the NMI pattern; Figure~\ref{fig:umap} shows subtype geometry clearly present in MOCSS private embeddings. High unsupervised integration NMI therefore does \emph{not} imply that~$S$ and~$P$ play distinct roles.
 
 \paragraph{OMIDIENT.}
-OMIDIENT yields mean$(S)$ NMI $0.426\pm0.046$ and $\mathrm{concat}(P)$ NMI $0.039\pm0.009$, with a very large $\Delta\mathrm{X}\,R^{2}=1.114\pm0.013$. Read in isolation, these numbers look like extreme shared--private separation. Own-view probes contradict that reading: $X\leftarrow P\approx-0.342$ is strongly negative. Single-seed shared NMI near~$0.50$ shrinks under multi-seed aggregation, cautioning against leaderboard optimism from one seed~\citep{baiao2025technical}. Method~2+OMIDIENT-private inherits the same signature ($X\leftarrow P\approx-0.341$) despite Method~2's joint decoder, showing the effect of Dirichlet private geometry.
+OMIDIENT yields mean$(S)$ NMI $0.405\pm0.048$ and $\mathrm{concat}(P)$ NMI $0.041\pm0.008$, with a very large $\Delta\mathrm{X}\,R^{2}=1.090\pm0.035$. Read in isolation, these numbers look like extreme shared--private separation. Own-view probes contradict that reading: $X\leftarrow P\approx-0.342$ is strongly negative. Single-seed shared NMI near~$0.50$ shrinks under multi-seed aggregation, cautioning against leaderboard optimism from one seed~\citep{baiao2025technical}. Method~2+OMIDIENT-private inherits the same signature ($X\leftarrow P\approx-0.341$) despite Method~2's joint decoder, showing the effect of Dirichlet private geometry.
 
 \begin{figure}[htbp]
 \centering
@@ -142,34 +142,34 @@ Method~3 preserves competitive shared geometry.
 The OMIDIENT private embeddings show little subtype organisation, consistent with subtype information being carried mainly by the shared space as also reported by OMIDIENT~\citep{Safinianaini_Välimäki_Bresson_Gorbonos_Rajamäki_Aaltonen_Marttinen_2025}.
 
 \paragraph{Method 1 and Method 1+VICReg.}
-Method~1+$b_m$ reduces $\mathrm{concat}(P)$ NMI to $0.237\pm0.099$, but concatenation NMI falls to a weak $0.323\pm0.063$ and $\Delta\mathrm{X}\,R^{2}$ is noisy and on average slightly negative ($-0.038\pm0.095$). These results are not promising as a shared--private solution for two related reasons. First, the drop in $\mathrm{concat}(P)$ NMI was bought at the price of integration: the fused embedding used for subtyping becomes substantially worse than MOCSS ($0.323$ vs.\ $0.461$), so the model no longer delivers competitive unsupervised subtyping even if private subtype content has been partially suppressed. Second, the intended cross-view asymmetry still fails: $\Delta\mathrm{X}\,R^{2}$ does not become stably positive, and seed variance is large ($\pm0.095$), which is consistent with the brittleness of Method~1's two-step adversaries. In short, Method~1 can change the NMI bars without establishing that foreign~$S$ carries the shared content that foreign~$P$ does not.
+Method~1+$b_m$ reduces $\mathrm{concat}(P)$ NMI to $0.210\pm0.085$, but concatenation NMI falls to a weak $0.302\pm0.074$ and $\Delta\mathrm{X}\,R^{2}$ is noisy and on average slightly negative ($-0.042\pm0.116$). These results are not promising as a shared--private solution for two related reasons. First, the drop in $\mathrm{concat}(P)$ NMI was bought at the price of integration: the fused embedding used for subtyping becomes substantially worse than MOCSS ($0.302$ vs.\ $0.458$), so the model no longer delivers competitive unsupervised subtyping even if private subtype content has been partially suppressed. Second, the intended cross-view asymmetry still fails: $\Delta\mathrm{X}\,R^{2}$ does not become stably positive, and seed variance is large ($\pm0.116$), which is consistent with the brittleness of Method~1's two-step adversaries. In short, Method~1 can change the NMI bars without establishing that foreign~$S$ carries the shared content that foreign~$P$ does not.
 
-Method~1+VICReg+$b_m$ is stabler than Method~1 and produces the most MOCSS-style division of an AE subtype split in the sense that mean$(S)$ NMI ($0.423\pm0.021$) exceeds $\mathrm{concat}(P)$ ($0.254\pm0.051$). Yet $\Delta\mathrm{X}\,R^{2}=-0.061\pm0.071$ remains unfavourable and concatenation NMI ($0.394\pm0.035$) still trails Method~2 and Method~3. The ablation therefore reduces subtype leakage into the private codes relative to the full Method~1, but it still fails the cross-view probe, which is the test that defines what it means for a code to be \emph{shared}. The lesson is explicit: a low $\mathrm{NMI}\big([P^{(1)}, \dots, P^{(M)}]\big)$ is not, on its own, evidence of disentanglement.
+Method~1+VICReg+$b_m$ is stabler than Method~1 and produces the most MOCSS-style division of an AE subtype split in the sense that mean$(S)$ NMI ($0.426\pm0.027$) exceeds $\mathrm{concat}(P)$ ($0.277\pm0.057$). Yet $\Delta\mathrm{X}\,R^{2}=-0.062\pm0.056$ remains unfavourable and concatenation NMI ($0.414\pm0.029$) still trails Method~2 and Method~3. The ablation therefore reduces subtype leakage into the private codes relative to the full Method~1, but it still fails the cross-view probe, which is the test that defines what it means for a code to be \emph{shared}. The lesson is explicit: a low $\mathrm{NMI}\big([P^{(1)}, \dots, P^{(M)}]\big)$ is not, on its own, evidence of disentanglement.
 
 \paragraph{Method 2 versus VICReg ablation.}
-Method~2 recovers concatenation NMI $0.434\pm0.033$ with $\Delta\mathrm{X}\,R^{2}=+0.051\pm0.044$. UMAP layouts are structured on both shared and private sides but organised differently, consistent with complementary rather than duplicated geometry. This profile is preferred over Method~1+VICReg: similar shared NMI, better integration, and a positive---if modest---cross-view gap. At the same time, Method~2's $\Delta\mathrm{X}\,R^{2}$ remains close to MOCSS ($0.045$) and far below Method~3 ($0.248$). That gap is the clearest quantitative signal that Method~2 does \emph{not} yet achieve the role separation this thesis aims for. Technically, the limitation is unsurprising: VICReg only soft-penalises \emph{linear} $P$--$S$ dependence (variance hinges, within-code covariance whitening, and Frobenius cross-covariance), and the joint decoder $D([P;S])\rightarrow X$ still succeeds whenever shared and private content overlap, as long as the concatenation remains reconstructive. There is no operational pressure that forces cross-view content into~$S$ and residual content into~$P$ in the way Method~1's $f$/$g$ predictors or Method~3's spectral target do. A stronger nonlinear independence criterion, or an explicit cross-view shared objective, might close part of that gap; under the present design, Method~2 behaves like a cleaner MOCSS rather than like a verified shared--private theory. Method~3 is the method that actually delivers the desired distinction on BRCA.
+Method~2 recovers concatenation NMI $0.425\pm0.032$ with $\Delta\mathrm{X}\,R^{2}=+0.068\pm0.047$. UMAP layouts are structured on both shared and private sides but organised differently, consistent with complementary rather than duplicated geometry. This profile is preferred over Method~1+VICReg: similar shared NMI, better integration, and a positive---if modest---cross-view gap. At the same time, Method~2's $\Delta\mathrm{X}\,R^{2}$ remains close to MOCSS ($0.054$) and far below Method~3 ($0.272$). That gap is the clearest quantitative signal that Method~2 does \emph{not} yet achieve the role separation this thesis aims for. Technically, the limitation is unsurprising: VICReg only soft-penalises \emph{linear} $P$--$S$ dependence (variance hinges, within-code covariance whitening, and Frobenius cross-covariance), and the joint decoder $D([P;S])\rightarrow X$ still succeeds whenever shared and private content overlap, as long as the concatenation remains reconstructive. There is no operational pressure that forces cross-view content into~$S$ and residual content into~$P$ in the way Method~1's $f$/$g$ predictors or Method~3's spectral target do. A stronger nonlinear independence criterion, or an explicit cross-view shared objective, might close part of that gap; under the present design, Method~2 behaves like a cleaner MOCSS rather than like a verified shared--private theory. Method~3 is the method that actually delivers the desired distinction on BRCA.
 
 \paragraph{Method 3: clearest $\Delta\mathrm{X}\,R^{2}$ win.}
-Method~3 attains $\Delta\mathrm{X}\,R^{2}=0.248\pm0.023$, a clear separation from all other AE-private methods, while remaining competitive on concatenation NMI ($0.456\pm0.025$). Private concatenation NMI remains high ($0.443\pm0.014$); under the interpretation rule of Chapter~\ref{sec:methodology} this is acceptable when probes and UMAP indicate complementary biology rather than failed role assignment. The offline spectral target has unsupervised ceiling $\mathrm{NMI}(U)\approx0.387$, so Method~3's shared NMI ($0.414\pm0.029$) slightly exceeding that ceiling indicates that residual decoding, view heads, and encoder nonlinearities still contribute beyond pure Laplacian regression. Shared CKA for Method~3 is comparatively low ($0.547\pm0.017$ vs.\ $\approx0.76$--$0.79$ for MOCSS/Method~2/VICReg). This is expected: the loss-best Method~3 configuration uses $\lambda_{\mathrm{ctr}}=0$, so the InfoNCE alignment that usually inflates pairwise shared CKA is demoted, and the spectral objective aligns $\bar{S}$ to~$U$ without requiring the individual $S_m$ to be as linearly similar to each other as in contrastive-heavy runs. Lower CKA should therefore be read together with the strong $\Delta\mathrm{X}\,R^{2}$: Method~3 trades contrastive-driven shared homogeneity for a geometry-defined shared role.
+Method~3 attains $\Delta\mathrm{X}\,R^{2}=0.272\pm0.035$, a clear separation from all other AE-private methods, while remaining competitive on concatenation NMI ($0.454\pm0.026$). Private concatenation NMI remains high ($0.443\pm0.027$); under the interpretation rule of Chapter~\ref{sec:methodology} this is acceptable when probes and UMAP indicate complementary biology rather than failed role assignment. The offline spectral target has unsupervised ceiling $\mathrm{NMI}(U)\approx0.387$, so Method~3's shared NMI ($0.417\pm0.028$) slightly exceeding that ceiling indicates that residual decoding, view heads, and encoder nonlinearities still contribute beyond pure Laplacian regression. Shared CKA for Method~3 is comparatively low ($0.556\pm0.047$ vs.\ $\approx0.76$--$0.78$ for MOCSS/Method~2/VICReg). This is expected: the loss-best Method~3 configuration uses $\lambda_{\mathrm{ctr}}=0$, so the InfoNCE alignment that usually inflates pairwise shared CKA is demoted, and the spectral objective aligns $\bar{S}$ to~$U$ without requiring the individual $S_m$ to be as linearly similar to each other as in contrastive-heavy runs. Lower CKA should therefore be read together with the strong $\Delta\mathrm{X}\,R^{2}$: Method~3 trades contrastive-driven shared homogeneity for a geometry-defined shared role.
 
 \subsection{Subtyping performance}
 
-Table~\ref{tab:subtyping} reports standard unsupervised subtyping metrics on the loss-best configurations. MOCSS remains strong on concatenation NMI/ARI/accuracy, as expected from a model whose private codes carry subtype signal. Method~3 matches MOCSS closely on concatenation NMI ($0.456$ vs.\ $0.461$) while delivering the superior $\Delta\mathrm{X}\,R^{2}$ already discussed. Method~2 is slightly behind on concatenation NMI but preferable to Method~1 variants that sacrifice integration for lower private NMI. OMIDIENT concatenation NMI ($0.430\pm0.054$) is competitive in mean but more variable across seeds.
+Table~\ref{tab:subtyping} reports standard unsupervised subtyping metrics on the loss-best configurations. MOCSS remains strong on concatenation NMI/ARI/accuracy, as expected from a model whose private codes carry subtype signal. Method~3 matches MOCSS closely on concatenation NMI ($0.454$ vs.\ $0.458$) while delivering the superior $\Delta\mathrm{X}\,R^{2}$ already discussed. Method~2 is slightly behind on concatenation NMI but preferable to Method~1 variants that sacrifice integration for lower private NMI. OMIDIENT concatenation NMI ($0.404\pm0.050$) is competitive in mean but more variable across seeds.
 
 \begin{table}[htbp]
 \centering
-\caption{Unsupervised subtyping on BRCA for loss-best configurations (mean~$\pm$~std over five seeds). Concatenation metrics use $\mathrm{concat}(P,S)$; $s_{\mathrm{NMI}}$ is NMI on mean$(S)$.}
+\caption{Unsupervised subtyping on BRCA for loss-best configurations (mean~$\pm$~std over thirty seeds). Concatenation metrics use $\mathrm{concat}(P,S)$; $s_{\mathrm{NMI}}$ is NMI on mean$(S)$.}
 \label{tab:subtyping}
 \begin{tabular}{lcccc}
 \hline
 Method & concat NMI & $s_{\mathrm{NMI}}$ & ARI & Acc \\
 \hline
-MOCSS & $0.461\pm0.008$ & $0.418\pm0.014$ & $0.360\pm0.032$ & $0.643\pm0.060$ \\
-M1+$b_m$ & $0.323\pm0.063$ & $0.414\pm0.030$ & $0.190\pm0.062$ & $0.485\pm0.060$ \\
-M1+VICReg+$b_m$ & $0.394\pm0.035$ & $0.423\pm0.021$ & $0.273\pm0.070$ & $0.579\pm0.073$ \\
-Method~2 & $0.434\pm0.033$ & $0.417\pm0.028$ & $0.320\pm0.049$ & $0.621\pm0.070$ \\
-Method~3 & $0.456\pm0.025$ & $0.414\pm0.029$ & $0.330\pm0.047$ & $0.626\pm0.049$ \\
-OMIDIENT & $0.430\pm0.054$ & $0.426\pm0.046$ & $0.336\pm0.031$ & $0.599\pm0.022$ \\
+MOCSS & $0.458\pm0.018$ & $0.423\pm0.026$ & $0.356\pm0.037$ & $0.631\pm0.048$ \\
+M1+$b_m$ & $0.302\pm0.074$ & $0.414\pm0.027$ & $0.179\pm0.057$ & $0.486\pm0.053$ \\
+M1+VICReg+$b_m$ & $0.414\pm0.029$ & $0.426\pm0.027$ & $0.292\pm0.058$ & $0.574\pm0.055$ \\
+Method~2 & $0.425\pm0.032$ & $0.429\pm0.025$ & $0.298\pm0.046$ & $0.594\pm0.059$ \\
+Method~3 & $0.454\pm0.026$ & $0.417\pm0.028$ & $0.345\pm0.051$ & $0.649\pm0.054$ \\
+OMIDIENT & $0.404\pm0.050$ & $0.405\pm0.048$ & $0.287\pm0.063$ & $0.567\pm0.051$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -178,18 +178,18 @@ Own-view and alignment complements appear in Table~\ref{tab:ownview}. MOCSS show
 
 \begin{table}[htbp]
 \centering
-\caption{Own-view Ridge $R^{2}$ and shared CKA on BRCA (mean~$\pm$~std over five seeds).}
+\caption{Own-view Ridge $R^{2}$ and shared CKA on BRCA (mean~$\pm$~std over thirty seeds).}
 \label{tab:ownview}
 \begin{tabular}{lcccc}
 \hline
 Method & $X\leftarrow S$ & $X\leftarrow P$ & $X\leftarrow[P;S]$ & CKA \\
 \hline
-MOCSS & $0.404\pm0.013$ & $0.481\pm0.006$ & $0.363\pm0.015$ & $0.761\pm0.024$ \\
-M1+$b_m$ & $0.294\pm0.032$ & $0.414\pm0.028$ & $0.338\pm0.030$ & $0.589\pm0.103$ \\
-M1+VICReg+$b_m$ & $0.347\pm0.040$ & $0.427\pm0.020$ & $0.346\pm0.028$ & $0.788\pm0.013$ \\
-Method~2 & $0.376\pm0.013$ & $0.442\pm0.004$ & $0.377\pm0.003$ & $0.770\pm0.023$ \\
-Method~3 & $0.402\pm0.006$ & $0.412\pm0.011$ & $0.375\pm0.010$ & $0.547\pm0.017$ \\
-OMIDIENT & $0.427\pm0.008$ & $-0.342\pm0.000$ & $0.243\pm0.011$ & $0.757\pm0.037$ \\
+MOCSS & $0.406\pm0.019$ & $0.482\pm0.012$ & $0.363\pm0.017$ & $0.757\pm0.019$ \\
+M1+$b_m$ & $0.297\pm0.043$ & $0.417\pm0.020$ & $0.338\pm0.030$ & $0.541\pm0.109$ \\
+M1+VICReg+$b_m$ & $0.361\pm0.024$ & $0.425\pm0.014$ & $0.348\pm0.018$ & $0.783\pm0.020$ \\
+Method~2 & $0.373\pm0.017$ & $0.441\pm0.007$ & $0.376\pm0.011$ & $0.782\pm0.020$ \\
+Method~3 & $0.406\pm0.008$ & $0.415\pm0.012$ & $0.381\pm0.012$ & $0.556\pm0.047$ \\
+OMIDIENT & $0.414\pm0.017$ & $-0.341\pm0.000$ & $0.230\pm0.018$ & $0.735\pm0.039$ \\
 \hline
 \end{tabular}
 \end{table}
