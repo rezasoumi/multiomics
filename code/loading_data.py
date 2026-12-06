@@ -5,6 +5,14 @@ import pandas as pd
 from sklearn import preprocessing
 from sklearn.model_selection import train_test_split
 
+# Resolve data paths from this file so load_data works from any CWD
+# (training jobs cd into code/<pkg>/; viz jobs run from the repo root).
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+
+
+def _repo(*parts):
+    return os.path.join(_REPO_ROOT, *parts)
+
 
 def load_or_rebuild_test_split(disease, config_dir, random_state=1):
     """Load saved test split, or rebuild the same 80/20 split used in training."""
@@ -24,66 +32,66 @@ def load_or_rebuild_test_split(disease, config_dir, random_state=1):
 
 def load_data(disease):
     if disease == 'tcga_brca':
-        view1_data = pd.read_csv('../../data/tcga_brca/mrna_txt_transpose/mrna_counts_most_variant.csv', header=None)  # mRNA
-        view2_data = pd.read_csv('../../data/tcga_brca/methylation_txt_transpose/methyl_most_variant.csv', header=None)  # DNAmeth
-        view3_data = pd.read_csv('../../data/tcga_brca/mirna_txt_transpose/mirna_most_variant.csv', header=None)  # miRNA
-        label = pd.read_csv('../../code/tcga_brca_multiomics_mapping.csv', header=None)
+        view1_data = pd.read_csv(_repo('data/tcga_brca/mrna_txt_transpose/mrna_counts_most_variant.csv'), header=None)  # mRNA
+        view2_data = pd.read_csv(_repo('data/tcga_brca/methylation_txt_transpose/methyl_most_variant.csv'), header=None)  # DNAmeth
+        view3_data = pd.read_csv(_repo('data/tcga_brca/mirna_txt_transpose/mirna_most_variant.csv'), header=None)  # miRNA
+        label = pd.read_csv(_repo('code/tcga_brca_multiomics_mapping.csv'), header=None)
     elif disease == 'brca':
-        view1_data = pd.read_csv('../../data/brca/1_all.csv', header=None)  # mRNA
-        view2_data = pd.read_csv('../../data/brca/2_all.csv', header=None)  # DNAmeth
-        view3_data = pd.read_csv('../../data/brca/3_all.csv', header=None)  # miRNA
-        label = pd.read_csv('../../data/brca/labels_all.csv', header=None)
+        view1_data = pd.read_csv(_repo('data/brca/1_all.csv'), header=None)  # mRNA
+        view2_data = pd.read_csv(_repo('data/brca/2_all.csv'), header=None)  # DNAmeth
+        view3_data = pd.read_csv(_repo('data/brca/3_all.csv'), header=None)  # miRNA
+        label = pd.read_csv(_repo('data/brca/labels_all.csv'), header=None)
     elif disease == 'lihc':
-        view1_data = pd.read_csv('../../data/LIHC/data/gene.csv')
+        view1_data = pd.read_csv(_repo('data/LIHC/data/gene.csv'))
         view1_data = view1_data.T # mRNA
         view1_data = view1_data.iloc[1:, 1:]
-        view2_data = pd.read_csv('../../data/LIHC/data/methyl.csv', header=None)
+        view2_data = pd.read_csv(_repo('data/LIHC/data/methyl.csv'), header=None)
         view2_data = view2_data.T # DNAmeth
         view2_data = view2_data.iloc[1:, 1:]
-        view3_data = pd.read_csv('../../data/LIHC/data/miRNA.csv', header=None)
+        view3_data = pd.read_csv(_repo('data/LIHC/data/miRNA.csv'), header=None)
         view3_data = view3_data.T # miRNA
         view3_data = view3_data.iloc[1:, 1:]
-        label = pd.read_csv('../../data/LIHC/label.csv', header=None)
+        label = pd.read_csv(_repo('data/LIHC/label.csv'), header=None)
         label = label.to_numpy()[1:, 1:]
     elif disease == 'coad':
-        view1_data = pd.read_csv('../../data/COAD/COAD_mRNA.csv')
+        view1_data = pd.read_csv(_repo('data/COAD/COAD_mRNA.csv'))
         view1_data = view1_data.T # mRNA
         view1_data = view1_data.iloc[1:, 1:]
-        view2_data = pd.read_csv('../../data/COAD/COAD_Methy.csv', header=None)
+        view2_data = pd.read_csv(_repo('data/COAD/COAD_Methy.csv'), header=None)
         view2_data = view2_data.T # DNAmeth
         view2_data = view2_data.iloc[1:, 1:]
-        view3_data = pd.read_csv('../../data/COAD/COAD_miRNA.csv', header=None)
+        view3_data = pd.read_csv(_repo('data/COAD/COAD_miRNA.csv'), header=None)
         view3_data = view3_data.T # miRNA
         view3_data = view3_data.iloc[1:, 1:]
-        label = pd.read_csv('../../data/COAD/COAD_label.csv', header=None)
+        label = pd.read_csv(_repo('data/COAD/COAD_label.csv'), header=None)
         label = label.to_numpy()[1:, 0]
         label[label == 'CIN'] = 0
         label[label == 'GS'] = 1
         label[label == 'MSI'] = 2
         label[label == 'POLE'] = 3
     elif disease == 'kirc':
-        view1_data = pd.read_csv('../../data/KIRC/data/gene1.csv')
+        view1_data = pd.read_csv(_repo('data/KIRC/data/gene1.csv'))
         view1_data = view1_data.T # mRNA
         view1_data = view1_data.iloc[1:, 1:]
-        view2_data = pd.read_csv('../../data/KIRC/data/methyl.csv', header=None)
+        view2_data = pd.read_csv(_repo('data/KIRC/data/methyl.csv'), header=None)
         view2_data = view2_data.T # DNAmeth
         view2_data = view2_data.iloc[1:, 1:]
-        view3_data = pd.read_csv('../../data/KIRC/data/miRNA1.csv', header=None)
+        view3_data = pd.read_csv(_repo('data/KIRC/data/miRNA1.csv'), header=None)
         view3_data = view3_data.T # miRNA
         view3_data = view3_data.iloc[1:, 1:]
-        label = pd.read_csv('../../data/KIRC/label.csv', header=None)
+        label = pd.read_csv(_repo('data/KIRC/label.csv'), header=None)
         label = label.to_numpy()[1:, 1:]
     elif disease == 'kirc_filt':
         # BRCA-matched top-variance KIRC (see code/prepare_kirc_filtered.py).
         # Gene uses set_index+T so we keep all selected features (raw kirc path
         # drops one feature via iloc[1:,1:] after transpose).
-        view1_data = pd.read_csv('../../data/KIRC/data_filtered/gene1.csv')
+        view1_data = pd.read_csv(_repo('data/KIRC/data_filtered/gene1.csv'))
         view1_data = view1_data.set_index(view1_data.columns[0]).T
-        view2_data = pd.read_csv('../../data/KIRC/data_filtered/methyl.csv', header=None)
+        view2_data = pd.read_csv(_repo('data/KIRC/data_filtered/methyl.csv'), header=None)
         view2_data = view2_data.T.iloc[1:, 1:]
-        view3_data = pd.read_csv('../../data/KIRC/data_filtered/miRNA1.csv', header=None)
+        view3_data = pd.read_csv(_repo('data/KIRC/data_filtered/miRNA1.csv'), header=None)
         view3_data = view3_data.T.iloc[1:, 1:]
-        label = pd.read_csv('../../data/KIRC/label.csv', header=None)
+        label = pd.read_csv(_repo('data/KIRC/label.csv'), header=None)
         label = label.to_numpy()[1:, 1:]
 
     print(view1_data.shape)

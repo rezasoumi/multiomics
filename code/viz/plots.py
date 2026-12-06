@@ -357,22 +357,31 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
         print('No checkpoints found for UMAP under', RESULTS_ROOT)
         return []
 
-    n = len(jobs)
-    fig, axes = plt.subplots(n, 2, figsize=(8.5, 2.6 * n), squeeze=False)
+    panels = []
     used_name = 'UMAP'
-    last_sc = None
-    for row_i, (method, config, label, config_dir) in enumerate(jobs):
+    for method, config, label, config_dir in jobs:
         try:
             specific, shared, _views, y, _model, _out = load_latents(
                 method, disease, config_dir
             )
         except Exception as e:
             print('SKIP UMAP error {} / {}: {}'.format(method, config, e))
-            for c in (0, 1):
-                axes[row_i, c].set_visible(False)
             continue
         s_mean = (shared[1] + shared[2] + shared[3]) / 3.0
         p_cat = np.concatenate([specific[1], specific[2], specific[3]], axis=1)
+        panels.append((label, s_mean, p_cat, y))
+
+    if not panels:
+        print(
+            'No UMAP panels could be loaded ({} checkpoint dirs found under {}). '
+            'Not writing 05_embedding_*.png.'.format(len(jobs), RESULTS_ROOT)
+        )
+        return []
+
+    n = len(panels)
+    fig, axes = plt.subplots(n, 2, figsize=(8.5, 2.6 * n), squeeze=False)
+    last_sc = None
+    for row_i, (label, s_mean, p_cat, y) in enumerate(panels):
         for col, (Z, title, color_edge) in enumerate(
             (
                 (s_mean, 'mean(S)', COLOR_S),
