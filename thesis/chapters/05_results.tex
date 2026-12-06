@@ -101,7 +101,7 @@ M2+OMID.\ private & $0.432\pm0.028$ & $0.042\pm0.003$ & $0.432\pm0.026$ & $0.782
 \end{table}
 
 \paragraph{MOCSS: private codes steal subtype.}
-For MOCSS, $\mathrm{concat}(P)$ NMI ($0.453\pm0.018$) is essentially tied with $\mathrm{concat}(P,S)$ ($0.458\pm0.018$) and exceeds mean$(S)$ ($0.423\pm0.026$). The cross-view gap is only $\Delta\mathrm{X}\,R^{2}=0.054\pm0.070$, indicating weak preference for foreign shared codes over foreign private codes. Own-view Ridge scores reinforce the redundancy story: $X\leftarrow P$ ($0.482\pm0.012$) exceeds $X\leftarrow S$ ($0.406\pm0.019$), so private codes are highly reconstructive of the full input. Figure~\ref{fig:nmi-ae} visualises the NMI pattern; Figure~\ref{fig:umap} shows subtype geometry clearly present in MOCSS private embeddings. High unsupervised integration NMI therefore does \emph{not} imply that~$S$ and~$P$ play distinct roles.
+For MOCSS, $\mathrm{concat}(P)$ NMI ($0.453\pm0.018$) is essentially tied with $\mathrm{concat}(P,S)$ ($0.458\pm0.018$) and exceeds mean$(S)$ ($0.423\pm0.026$). The cross-view gap is only $\Delta\mathrm{X}\,R^{2}=0.054\pm0.070$, indicating weak preference for foreign shared codes over foreign private codes. Own-view Ridge scores reinforce the redundancy story: $X\leftarrow P$ ($0.482\pm0.012$) exceeds $X\leftarrow S$ ($0.406\pm0.019$), so private codes are highly linearly reconstructive of the full input. Figure~\ref{fig:nmi-ae} visualises the NMI pattern; Figure~\ref{fig:umap} shows subtype geometry clearly present in MOCSS private embeddings. High unsupervised integration NMI therefore does \emph{not} imply that~$S$ and~$P$ play distinct roles.
 
 \paragraph{OMIDIENT.}
 OMIDIENT yields mean$(S)$ NMI $0.405\pm0.048$ and $\mathrm{concat}(P)$ NMI $0.041\pm0.008$, with a very large $\Delta\mathrm{X}\,R^{2}=1.090\pm0.035$. Read in isolation, these numbers look like extreme shared--private separation. Own-view probes contradict that reading: $X\leftarrow P\approx-0.342$ is strongly negative. Single-seed shared NMI near~$0.50$ shrinks under multi-seed aggregation, cautioning against leaderboard optimism from one seed~\citep{baiao2025technical}. Method~2+OMIDIENT-private inherits the same signature ($X\leftarrow P\approx-0.341$) despite Method~2's joint decoder, showing the effect of Dirichlet private geometry.
@@ -123,7 +123,7 @@ OMIDIENT yields mean$(S)$ NMI $0.405\pm0.048$ and $\mathrm{concat}(P)$ NMI $0.04
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{02_scatter_separation_vs_delta_xr2.png}
-\caption{Subtype separation versus $\Delta\mathrm{X}\,R^{2}$ on BRCA. Desirable models sit toward higher separation with clearly positive $\Delta\mathrm{X}\,R^{2}$. Method~3 occupies the most favourable region among AE-private methods; OMIDIENT's extreme $\Delta$ coincides with poor own-view reconstructability and is not treated as a verified win.}
+\caption{Subtype separation versus $\Delta\mathrm{X}\,R^{2}$ on BRCA. Desirable models sit toward higher separation with clearly positive $\Delta\mathrm{X}\,R^{2}$. Method~3 occupies the most favourable region among AE-private methods; OMIDIENT's extreme $\Delta$ coincides with poor own-view linear reconstructability and is not treated as a verified win.}
 \label{fig:scatter}
 \end{figure}
 
@@ -174,7 +174,7 @@ OMIDIENT & $0.404\pm0.050$ & $0.405\pm0.048$ & $0.287\pm0.063$ & $0.567\pm0.051$
 \end{tabular}
 \end{table}
 
-Own-view and alignment complements appear in Table~\ref{tab:ownview}. MOCSS shows the highest private $X\leftarrow P$. Method~3 balances own-view $X\leftarrow S$ and $X\leftarrow P$ more evenly while keeping a large cross-view $\Delta\mathrm{X}\,R^{2}$. OMIDIENT's strongly negative $X\leftarrow P$ is the signature of poor own-view reconstructability (Chapter~\ref{sec:methodology}): the private branch is not a useful residual representation of~$X_m$, irrespective of subtype clustering.
+Own-view and alignment complements appear in Table~\ref{tab:ownview}. MOCSS shows the highest private $X\leftarrow P$. Method~3 balances own-view $X\leftarrow S$ and $X\leftarrow P$ more evenly while keeping a large cross-view $\Delta\mathrm{X}\,R^{2}$. OMIDIENT's strongly negative $X\leftarrow P$ is the signature of poor own-view linear reconstructability (Chapter~\ref{sec:methodology}): the private branch is not a useful residual representation of~$X_m$, irrespective of subtype clustering.
 
 \begin{table}[htbp]
 \centering
@@ -200,7 +200,7 @@ OMIDIENT & $0.414\pm0.017$ & $-0.341\pm0.000$ & $0.230\pm0.018$ & $0.735\pm0.039
 Serves as a strong clustering baseline and as a negative example for role assignment: $\mathrm{concat}(P)\approx\mathrm{concat}(P,S)>\mathrm{mean}(S)$ with small $\Delta\mathrm{X}\,R^{2}$.
 
 \paragraph{OMIDIENT.}
-Advances private-branch modelling and remains a strong integration baseline, but near-zero $\mathrm{concat}(P)$ NMI under the probes of this thesis coincides with poor own-view reconstructability ($X\leftarrow P<0$); multi-seed evaluation and own-view probes are essential before reading that pattern as a verified shared--private win.
+Advances private-branch modelling and remains a strong integration baseline, but near-zero $\mathrm{concat}(P)$ NMI under the probes of this thesis coincides with poor own-view linear reconstructability ($X\leftarrow P<0$); multi-seed evaluation and own-view probes are essential before reading that pattern as a verified shared--private win.
 
 \paragraph{Method 1.}
 Enforces predictability constraints effectively enough to shrink private NMI, but integration suffers and $\Delta\mathrm{X}\,R^{2}$ remains unstable across seeds.
@@ -249,7 +249,7 @@ Figures~\ref{fig:sweep-m1}--\ref{fig:sweep-omid} summarise label-free leaderboar
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{06_sweep_method2_omidient.png}
-\caption{Sweep overview for Method~2 with OMIDIENT private codes. Poor own-view reconstructability remains visible across the grid.}
+\caption{Sweep overview for Method~2 with OMIDIENT private codes. Poor own-view linear reconstructability remains visible across the grid.}
 \label{fig:sweep-m2omid}
 \end{figure}
 
