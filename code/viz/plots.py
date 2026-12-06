@@ -383,6 +383,33 @@ def _umap_label_style(disease, y):
     }
 
 
+def _resolve_umap_config_dir(parent, config, disease):
+    """Prefer sweep checkpoint at <config>/; else multiseed <config>/seed_21/.
+
+    BRCA MOCSS lost its top-level sweep folder when models_brca_ae was recreated
+    after a broken symlink; multiseed weights remain under seed_21/.
+    """
+    model_name = 'model_{}'.format(disease)
+    config_dir = os.path.join(parent, config)
+    if os.path.isfile(os.path.join(config_dir, model_name)):
+        return config_dir
+    seed_dir = os.path.join(config_dir, 'seed_21')
+    if os.path.isfile(os.path.join(seed_dir, model_name)):
+        print('UMAP using multiseed fallback:', seed_dir)
+        return seed_dir
+    # Any seed_* with a model (prefer lowest seed)
+    if os.path.isdir(config_dir):
+        seeds = sorted(
+            d for d in os.listdir(config_dir)
+            if d.startswith('seed_') and os.path.isfile(os.path.join(config_dir, d, model_name))
+        )
+        if seeds:
+            picked = os.path.join(config_dir, seeds[0])
+            print('UMAP using multiseed fallback:', picked)
+            return picked
+    return None
+
+
 def plot_umap(out_dir, disease='brca', reduce='umap'):
     apply_style()
     from multiomics.code.diagnose_shared_private import load_latents, METHOD_DIRS, RESULTS_ROOT
@@ -390,13 +417,11 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
     jobs = []
     for method, config, label in get_umap_jobs(disease):
         parent = os.path.join(RESULTS_ROOT, METHOD_DIRS[method].format(disease))
-        config_dir = os.path.join(parent, config)
-        if os.path.isdir(config_dir) and os.path.isfile(
-            os.path.join(config_dir, 'model_{}'.format(disease))
-        ):
+        config_dir = _resolve_umap_config_dir(parent, config, disease)
+        if config_dir is not None:
             jobs.append((method, config, label, config_dir))
         else:
-            print('SKIP UMAP (missing):', config_dir)
+            print('SKIP UMAP (missing):', os.path.join(parent, config))
 
     if not jobs:
         print('No checkpoints found for UMAP under', RESULTS_ROOT)
@@ -424,8 +449,8 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
         return []
 
     n = len(panels)
-    # Extra right margin so the colorbar/legend clears the panels
-    fig, axes = plt.subplots(n, 2, figsize=(9.2, 2.6 * n), squeeze=False)
+    # Wider canvas + right gutter so the colorbar/legend clears the panels
+    fig, axes = plt.subplots(n, 2, figsize=(10.0, 2.6 * n), squeeze=False)
     last_sc = None
     legend_spec = None
     for row_i, (label, s_mean, p_cat, y) in enumerate(panels):
@@ -463,7 +488,7 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
         y=1.01,
     )
     # Leave a clear gutter on the right for the colorbar / legend
-    fig.tight_layout(rect=[0.0, 0.0, 0.86, 0.98])
+    fig.tight_layout(rect=[0.0, 0.0, 0.82, 0.98])
 
     if last_sc is not None and legend_spec['kind'] == 'legend':
         handles = [
@@ -483,13 +508,13 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
             handles=handles,
             title=legend_spec['title'],
             loc='center left',
-            bbox_to_anchor=(0.88, 0.5),
+            bbox_to_anchor=(0.84, 0.5),
             frameon=True,
             fontsize=10,
             title_fontsize=10,
         )
     elif last_sc is not None:
-        cax = fig.add_axes([0.90, 0.15, 0.025, 0.70])
+        cax = fig.add_axes([0.88, 0.12, 0.03, 0.76])
         cbar = fig.colorbar(last_sc, cax=cax)
         cbar.set_label(legend_spec.get('label', 'subtype'))
         if legend_spec.get('ticks') is not None:
