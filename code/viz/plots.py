@@ -8,7 +8,8 @@ import warnings
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import BoundaryNorm, ListedColormap, TwoSlopeNorm
+from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from multiomics.code.viz.panel_data import (
@@ -338,6 +339,50 @@ def _reduce_2d(X, method='umap', random_state=42):
     return emb, 't-SNE'
 
 
+def _umap_label_style(disease, y):
+    """Return (y_plot, cmap, norm, legend_or_colorbar_spec).
+
+    Binary KIRC labels (tumor=0, normal=1) get a discrete blue/red legend.
+    Multi-class (BRCA) gets a discrete qualitative colormap + colorbar.
+    """
+    y = np.asarray(y).astype(int).ravel()
+    classes = np.unique(y)
+    n_cls = len(classes)
+
+    if disease in ('kirc', 'kirc_filt') and n_cls <= 2:
+        # class2: 0 = tumor, 1 = normal (see README_kirc_filt_diagnostics.md)
+        colors = ['#2171B5', '#CB181D']  # blue tumor, red normal
+        labels = {0: 'tumor', 1: 'normal'}
+        cmap = ListedColormap(colors[: max(n_cls, 1)])
+        # Map whatever present classes onto 0..n-1 for the ListedColormap
+        class_to_idx = {c: i for i, c in enumerate(sorted(classes))}
+        y_plot = np.array([class_to_idx[v] for v in y], dtype=float)
+        bounds = np.arange(n_cls + 1) - 0.5
+        norm = BoundaryNorm(bounds, n_cls)
+        legend = [
+            (colors[class_to_idx[c]], labels.get(int(c), str(c)))
+            for c in sorted(classes)
+        ]
+        return y_plot, cmap, norm, {'kind': 'legend', 'entries': legend, 'title': 'label'}
+
+    # Multi-class: discrete tab10 (or tab20) with integer colorbar ticks
+    cmap_name = 'tab10' if n_cls <= 10 else 'tab20'
+    base = plt.get_cmap(cmap_name)
+    colors = [base(i % base.N) for i in range(n_cls)]
+    cmap = ListedColormap(colors)
+    class_to_idx = {c: i for i, c in enumerate(sorted(classes))}
+    y_plot = np.array([class_to_idx[v] for v in y], dtype=float)
+    bounds = np.arange(n_cls + 1) - 0.5
+    norm = BoundaryNorm(bounds, n_cls)
+    tick_labels = [str(c) for c in sorted(classes)]
+    return y_plot, cmap, norm, {
+        'kind': 'colorbar',
+        'ticks': list(range(n_cls)),
+        'ticklabels': tick_labels,
+        'label': 'subtype',
+    }
+
+
 def plot_umap(out_dir, disease='brca', reduce='umap'):
     apply_style()
     from multiomics.code.diagnose_shared_private import load_latents, METHOD_DIRS, RESULTS_ROOT
@@ -379,9 +424,12 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
         return []
 
     n = len(panels)
-    fig, axes = plt.subplots(n, 2, figsize=(8.5, 2.6 * n), squeeze=False)
+    # Extra right margin so the colorbar/legend clears the panels
+    fig, axes = plt.subplots(n, 2, figsize=(9.2, 2.6 * n), squeeze=False)
     last_sc = None
+    legend_spec = None
     for row_i, (label, s_mean, p_cat, y) in enumerate(panels):
+        y_plot, cmap, norm, legend_spec = _umap_label_style(disease, y)
         for col, (Z, title, color_edge) in enumerate(
             (
                 (s_mean, 'mean(S)', COLOR_S),
@@ -393,8 +441,9 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
             last_sc = ax.scatter(
                 emb[:, 0],
                 emb[:, 1],
-                c=y,
-                cmap='tab10',
+                c=y_plot,
+                cmap=cmap,
+                norm=norm,
                 s=12,
                 alpha=0.85,
                 edgecolors='none',
@@ -406,8 +455,6 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
                 spine.set_edgecolor(color_edge)
                 spine.set_linewidth(1.5)
 
-    if last_sc is not None:
-        fig.colorbar(last_sc, ax=axes.ravel().tolist(), fraction=0.02, pad=0.01, label='subtype')
     fig.suptitle(
         '{} of shared vs private latents (colored by {} label)'.format(
             used_name, disease.upper()
@@ -415,7 +462,40 @@ def plot_umap(out_dir, disease='brca', reduce='umap'):
         fontsize=12,
         y=1.01,
     )
-    fig.tight_layout()
+    # Leave a clear gutter on the right for the colorbar / legend
+    fig.tight_layout(rect=[0.0, 0.0, 0.86, 0.98])
+
+    if last_sc is not None and legend_spec['kind'] == 'legend':
+        handles = [
+            Line2D(
+                [0],
+                [0],
+                marker='o',
+                color='w',
+                markerfacecolor=color,
+                markeredgecolor='none',
+                markersize=9,
+                label=name,
+            )
+            for color, name in legend_spec['entries']
+        ]
+        fig.legend(
+            handles=handles,
+            title=legend_spec['title'],
+            loc='center left',
+            bbox_to_anchor=(0.88, 0.5),
+            frameon=True,
+            fontsize=10,
+            title_fontsize=10,
+        )
+    elif last_sc is not None:
+        cax = fig.add_axes([0.90, 0.15, 0.025, 0.70])
+        cbar = fig.colorbar(last_sc, cax=cax)
+        cbar.set_label(legend_spec.get('label', 'subtype'))
+        if legend_spec.get('ticks') is not None:
+            cbar.set_ticks(legend_spec['ticks'])
+            cbar.set_ticklabels(legend_spec['ticklabels'])
+
     return [_save(fig, out_dir, '05_embedding_{}'.format(used_name.lower().replace('-', '')))]
 
 

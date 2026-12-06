@@ -153,14 +153,13 @@ OMI_PANEL = [
     },
 ]
 
-# Checkpoints used for UMAP (eval_loss winners + OMIDIENT pair + M3/M4)
+# Checkpoints used for UMAP (eval_loss winners + OMIDIENT pair + M3)
 UMAP_JOBS = [
     ('mocss', '0.0004_0.0007', 'MOCSS'),
     ('method1', '0.0004_0.0007_a1.5_b0.7_g0.7_p0.5_l1.0', 'M1 + b_m'),
     ('method1_vicreg', '0.0004_0.0007_a0.7_b0.5_v0.1_p1.0_l1.0', 'VICReg + b_m'),
     ('method2', '0.0004_0.0007_r1.5_c0.5_v0.1', 'M2 (AE)'),
     ('method3', '0.0004_0.0007_s2.0_r1.0_c0.0_v0.1_vw0.5_lk0.5', 'M3 spectral'),
-    ('method4', '0.0004_0.0007_d0.5_a2.0_r1.0_vw0.5_lk0.5_c0.5_v0.1', 'M4 invariant'),
     ('method2_omidient', '0.0004_0.0007_r1.5_c0.5_v0.1_k4', 'M2 + OMIDIENT P'),
     ('omidient', '0.0003_0.0005_4', 'OMIDIENT (no ortho)'),
     ('omidient', '0.0003_0.0005_4_ortho_c2_r1.5_k1_o0.5', 'OMIDIENT (+ortho)'),
